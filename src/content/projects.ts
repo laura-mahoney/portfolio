@@ -281,6 +281,16 @@ chat_responses.append(ai_response)`,
     featured: false,
     confirmedStack: ['React 18', 'JavaScript', 'Vite', 'OpenWeather API'],
     links: { source: 'https://github.com/laura-mahoney/weather-app' },
+    screenshots: [
+      {
+        src: '/images/projects/weather-wizard.jpg',
+        srcSmall: '/images/projects/weather-wizard-800.jpg',
+        width: 1280,
+        height: 799,
+        alt: 'Weather Wizard: a glowing purple and blue panel with latitude and longitude boxes, a Submit button, and results showing the temperature and scattered clouds.',
+        caption: 'The original 2024 app running in December 2026, with sample weather data. The °C label is a known bug, listed under limitations.',
+      },
+    ],
     diagram: {
       kind: 'flow',
       caption: 'One lookup, from the form to the result.',
@@ -291,11 +301,6 @@ chat_responses.append(ai_response)`,
         { title: 'Result', detail: 'Shows the weather, or an error', state: 'built' },
       ],
     },
-    cardSteps: [
-      { title: 'Validation', detail: 'Stops coordinates that are out of range', state: 'built' },
-      { title: 'useWeather', detail: 'Requests current conditions', state: 'built' },
-      { title: 'Result', detail: 'Shows the weather, or an error', state: 'built' },
-    ],
     caseStudy: {
       problem:
         'This is a deliberately small project about one thing: taking input from a person, calling a service I don’t control, and showing a clear result either way.',
@@ -334,7 +339,9 @@ if (!longitude || isNaN(longitude) || longitude < -180 || longitude > 180) {
         note: 'Bad input is caught here, so it never becomes a network request.',
       },
       evidence: [
-        'I reviewed the source again in December 2026. I haven’t rerun the app since then, so there are no screenshots here.',
+        'In December 2026 the original code still installed, built and ran without changes.',
+        'Using sample data, I checked a successful lookup, an out-of-range latitude and a failed request. The invalid latitude was stopped before any request was sent.',
+        'Those were manual checks, and I didn’t test live weather data.',
       ],
       limitations: [
         'Temperatures are requested in Fahrenheit but labeled Celsius.',
