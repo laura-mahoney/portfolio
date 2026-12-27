@@ -1,0 +1,53 @@
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { App } from '../src/App';
+import { projects } from '../src/content/projects';
+
+const open = (path: string) =>
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  );
+
+beforeEach(() => {
+  window.scrollTo = vi.fn();
+  Element.prototype.scrollIntoView = vi.fn();
+});
+afterEach(cleanup);
+
+test('home links to every case study', () => {
+  open('/');
+  const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
+  for (const p of projects) expect(hrefs).toContain(`/projects/${p.slug}`);
+});
+
+test.each(projects.map((p) => [p.slug, p] as const))('%s has a complete case study', (slug, project) => {
+  open(`/projects/${slug}`);
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(project.name);
+  expect(document.title).toContain(project.name);
+  for (const name of ['The problem', 'My part', 'How it works', 'Decisions', 'Limitations'])
+    expect(screen.getByRole('heading', { level: 2, name })).toBeTruthy();
+});
+
+test('Meridian separates built from planned and exposes no source link', () => {
+  open('/projects/meridian');
+  expect(screen.getByText('Planned, not built yet')).toBeTruthy();
+  expect(screen.getAllByText('Planned').length).toBeGreaterThan(0);
+  expect(within(screen.getByRole('main')).queryByText('View on GitHub')).toBeNull();
+});
+
+test('navigating to a project scrolls up and moves focus to the content', () => {
+  open('/');
+  fireEvent.click(screen.getByRole('link', { name: 'Daffodil' }));
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Daffodil');
+  expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
+  expect(document.activeElement?.id).toBe('main');
+});
+
+test.each(['/nope', '/projects/nope'])('%s shows the not-found page', (path) => {
+  open(path);
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/doesn’t exist/);
+  expect(document.title).toContain('Page not found');
+});

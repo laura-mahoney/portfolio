@@ -1,0 +1,11 @@
+node_modules
+dist
+.ssr
+*.local
+.env*
+.DS_Store
+
+# Working notes. They name a private repo and open security items, so they stay local.
+PORTFOLIO-HANDOFF.md
+docs/PROJECT_INVENTORY.md
+docs/PROJECT_STATUS.md

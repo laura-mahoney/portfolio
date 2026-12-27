@@ -1,0 +1,145 @@
+import type { ReactNode } from 'react';
+import { Link, useParams } from 'react-router';
+import { DiagramFigure } from '../components/Diagrams';
+import { ScreenshotFigure } from '../components/ProjectMedia';
+import { findProject, projects } from '../content/projects';
+import { NotFound } from './NotFound';
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="cs-section">
+      <h2>{title}</h2>
+      <div className="cs-body">{children}</div>
+    </section>
+  );
+}
+
+const List = ({ items }: { items: string[] }) => (
+  <ul className="plain-list">
+    {items.map((item) => (
+      <li key={item}>{item}</li>
+    ))}
+  </ul>
+);
+
+export function ProjectPage() {
+  const project = findProject(useParams().slug);
+  if (!project) return <NotFound />;
+
+  const { caseStudy: study, links } = project;
+  const [cover, ...moreShots] = project.screenshots ?? [];
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+
+  return (
+    <article className="case-study wrap">
+      <Link className="back" to="/#work">
+        All work
+      </Link>
+      <header className="cs-header">
+        <div>
+          <h1>{project.name}</h1>
+          <p className="cs-summary">{project.summary}</p>
+        </div>
+        <dl className="cs-facts">
+          <div>
+            <dt>Type</dt>
+            <dd>{project.category}</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>{project.statusLabel}</dd>
+          </div>
+          <div>
+            <dt>Built with</dt>
+            <dd>{project.confirmedStack.join(', ')}</dd>
+          </div>
+          {project.plannedStack && (
+            <div>
+              <dt>Planned, not built yet</dt>
+              <dd>{project.plannedStack.join(', ')}</dd>
+            </div>
+          )}
+          {links?.source && (
+            <div>
+              <dt>Code</dt>
+              <dd>
+                <a href={links.source}>View on GitHub</a>
+              </dd>
+            </div>
+          )}
+          {links?.liveDemo && (
+            <div>
+              <dt>Demo</dt>
+              <dd>
+                <a href={links.liveDemo}>Open the live app</a>
+              </dd>
+            </div>
+          )}
+        </dl>
+      </header>
+
+      {cover && <ScreenshotFigure shot={cover} sizes="(min-width: 1200px) 1120px, 100vw" eager />}
+
+      <Section title="The problem">
+        <p>{study.problem}</p>
+      </Section>
+      <Section title="My part">
+        <p>{study.contribution}</p>
+      </Section>
+      <Section title="How it works">
+        <p>{study.architecture}</p>
+      </Section>
+      <DiagramFigure diagram={project.diagram} />
+
+      <Section title="Decisions">
+        {study.decisions.map((decision) => (
+          <div className="decision" key={decision.title}>
+            <h3>{decision.title}</h3>
+            <p>{decision.choice}</p>
+            <dl>
+              <dt>Alternative</dt>
+              <dd>{decision.alternative}</dd>
+              <dt>Tradeoff</dt>
+              <dd>{decision.tradeoff}</dd>
+            </dl>
+          </div>
+        ))}
+      </Section>
+
+      {study.excerpt && (
+        <Section title="In the code">
+          <figure className="excerpt">
+            {/* Focusable so keyboard users can scroll long lines. */}
+            {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
+            <pre tabIndex={0} aria-label={`Code from ${study.excerpt.file}`}>
+              <code>{study.excerpt.code}</code>
+            </pre>
+            <figcaption>
+              <code>{study.excerpt.file}</code>. {study.excerpt.note}
+            </figcaption>
+          </figure>
+        </Section>
+      )}
+
+      {moreShots.map((shot) => (
+        <ScreenshotFigure key={shot.src} shot={shot} sizes="(min-width: 1200px) 1120px, 100vw" />
+      ))}
+
+      <Section title="What I’ve verified">
+        <List items={study.evidence} />
+      </Section>
+      <Section title="Limitations">
+        <List items={study.limitations} />
+      </Section>
+      <Section title="What’s next">
+        <List items={study.nextSteps} />
+      </Section>
+
+      <nav className="cs-next" aria-label="More projects">
+        <Link to={`/projects/${next.slug}`}>
+          Next project: <strong>{next.name}</strong>
+        </Link>
+      </nav>
+    </article>
+  );
+}
