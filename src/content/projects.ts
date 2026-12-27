@@ -80,7 +80,7 @@ export const projects: Project[] = [
     name: 'Weather Wizard',
     category: 'Interactive weather app',
     summary:
-      'A forecast with a personality. A living sun and moon change color, mood and expression with the weather anywhere in the world.',
+      'A mood ring for the weather. A living sun and moon change color, mood and expression with the forecast, anywhere in the world.',
     status: 'in-development',
     statusLabel: 'Built in 2024, rebuilt in 2026',
     featured: false,
