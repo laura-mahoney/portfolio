@@ -124,7 +124,7 @@ export const projects: Project[] = [
     },
     caseStudy: {
       problem:
-        'Most weather apps give you numbers, and few people feel anything about a forecast. My first version was worse: it asked for a latitude and longitude, which nobody knows. I rebuilt it so you can type a city and understand the weather at a glance, before you read a single number.',
+        'Most weather apps give you numbers, and few people feel anything about a forecast. My first version was worse: it asked for a latitude and longitude, which nobody knows. For the rebuild, I wanted the weather to feel like a mood ring from the 90s: something that changes color with the temperature, so you sense the answer before you read a single number.',
       contribution:
         'I led the concept, design direction and product decisions, and built the new version with Claude Code. The 2024 original was my own small React project. The weather data comes from OpenWeather.',
       architecture:
@@ -138,11 +138,11 @@ export const projects: Project[] = [
             'You get the feeling of the weather right away, but there’s less room for detail. The exact numbers and the next 12 hours sit on and below it.',
         },
         {
-          title: 'Give color two separate jobs',
-          choice: 'The sun or moon shows the weather. The glow around it shows the temperature, like a mood ring.',
+          title: 'Make the glow a mood ring',
+          choice: 'The glow around the sun or moon follows the temperature, from violet when it’s freezing through green to red when it’s hot. The sun or moon itself shows the weather.',
           alternative: 'Use one color theme for each kind of weather.',
           tradeoff:
-            'A cold sunny day and a hot one look different, but people have to learn what the glow means. The temperature is always written out too.',
+            'A cold sunny day and a hot one look different, but like a real mood ring, you have to learn what the colors mean. The temperature is always written out too.',
         },
         {
           title: 'Search by place first',
