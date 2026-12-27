@@ -41,7 +41,7 @@ export function Home() {
         </article>
 
         <div className="wrap selected">
-          <h2>Earlier projects</h2>
+          <h2>More projects</h2>
           <div className="cards">
             {otherProjects.map((project) => (
               <ProjectCard key={project.slug} project={project} />

@@ -76,6 +76,119 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'weather-wizard',
+    name: 'Weather Wizard',
+    category: 'Interactive weather app',
+    summary:
+      'A forecast with a personality. A living sun and moon change color, mood and expression with the weather anywhere in the world.',
+    status: 'in-development',
+    statusLabel: 'Built in 2024, rebuilt in 2026',
+    featured: false,
+    confirmedStack: ['React 18', 'JavaScript', 'Node.js', 'CSS animation', 'Canvas', 'OpenWeather API'],
+    links: { source: 'https://github.com/laura-mahoney/weather-app' },
+    screenshots: [
+      {
+        src: '/images/projects/weather-wizard-day.jpg',
+        srcSmall: '/images/projects/weather-wizard-day-800.jpg',
+        width: 1280,
+        height: 799,
+        alt: 'Weather Wizard showing Portland, Oregon: a large smiling sun with clouds around it reads 45 degrees, overcast clouds. A slider below previews the next 12 hours.',
+        caption: 'Live weather for Portland, Oregon, in December 2026.',
+      },
+      {
+        src: '/images/projects/weather-wizard-storm.jpg',
+        srcSmall: '/images/projects/weather-wizard-storm-800.jpg',
+        width: 1280,
+        height: 799,
+        alt: 'The same page at night in a thunderstorm: rain falls across a dark purple sky, and the moon looks worried.',
+        caption: 'A thunderstorm at night, shown with the app’s preview mode. The Wizard gets nervous.',
+      },
+      {
+        src: '/images/projects/weather-wizard-2024.jpg',
+        srcSmall: '/images/projects/weather-wizard-2024-800.jpg',
+        width: 1280,
+        height: 799,
+        alt: 'The first Weather Wizard: a glowing purple panel that asks for a latitude and longitude, with plain text results.',
+        caption: 'Where it started: the 2024 version, which asked for a latitude and longitude. Shown with sample data and its temperature label corrected.',
+      },
+    ],
+    diagram: {
+      kind: 'flow',
+      caption: 'One lookup, from a city name to a living sky.',
+      steps: [
+        { title: 'Place search', detail: 'Takes a city, a ZIP code or your location', state: 'built' },
+        { title: 'Node server', detail: 'Calls OpenWeather and keeps the key private', state: 'built' },
+        { title: 'Forecast', detail: 'Sorts weather codes into eight kinds of weather', state: 'built' },
+        { title: 'Scene', detail: 'Sets the sky, glow and expression to match', state: 'built' },
+      ],
+    },
+    caseStudy: {
+      problem:
+        'Most weather apps give you numbers, and few people feel anything about a forecast. My first version was worse: it asked for a latitude and longitude, which nobody knows. I rebuilt it so you can type a city and understand the weather at a glance, before you read a single number.',
+      contribution:
+        'I led the concept, design direction and product decisions, and built the new version with Claude Code. The 2024 original was my own small React project. The weather data comes from OpenWeather.',
+      architecture:
+        'The page asks a small Node server for places and forecasts, and the server talks to OpenWeather. Each forecast reading becomes one of eight kinds of weather, by day or night. That one value sets the sky, clouds, rain and lightning, while the temperature sets the glow and both shape the Wizard’s expression. Rain, snow, stars and lightning are drawn on a canvas, and the rest is CSS.',
+      decisions: [
+        {
+          title: 'Let one character carry the forecast',
+          choice: 'Show the time of day, weather, temperature and personality through a single sun or moon.',
+          alternative: 'Use a dashboard of icons, charts and cards.',
+          tradeoff:
+            'You get the feeling of the weather right away, but there’s less room for detail. The exact numbers and the next 12 hours sit on and below it.',
+        },
+        {
+          title: 'Give color two separate jobs',
+          choice: 'The sun or moon shows the weather. The glow around it shows the temperature, like a mood ring.',
+          alternative: 'Use one color theme for each kind of weather.',
+          tradeoff:
+            'A cold sunny day and a hot one look different, but people have to learn what the glow means. The temperature is always written out too.',
+        },
+        {
+          title: 'Search by place first',
+          choice: 'Ask for a city or ZIP code, and keep coordinates one small link away.',
+          alternative: 'Keep the original latitude and longitude boxes.',
+          tradeoff:
+            'Names are easier but ambiguous. The search tries US states first, because the weather service reads “Berkeley, CA” as Canada, and asks which place you meant when several match.',
+        },
+        {
+          title: 'Put a server between the page and the data',
+          choice: 'Send every request through a small Node server that holds the keys.',
+          alternative: 'Call the weather service from the browser, as the first version did.',
+          tradeoff: 'Keys stay out of the browser, but the app now needs a host that can run Node.',
+        },
+      ],
+      excerpt: {
+        file: 'src/hooks/useWeather.jsx',
+        code: `const getWeather = useCallback(async (place) => {
+  const request = ++latestRequest.current;
+  try {
+    const data = await api('weather', {
+      params: { lat: place.latitude, lon: place.longitude },
+    });
+    if (request !== latestRequest.current) return;`,
+        note: 'Each lookup gets a number, and only the latest one may update the page. A slow answer for an earlier city can’t replace a newer one.',
+      },
+      evidence: [
+        'In December 2026 I looked up Portland, Oregon with live data, and previewed later hours with the keyboard.',
+        'The server returned no matches for a made-up city, and rejected a latitude of 120 with a clear message.',
+        'The production build succeeds, passes linting, and contains neither the weather key nor the preview tools.',
+      ],
+      limitations: [
+        'It isn’t online yet.',
+        'Ask the Wizard, which answers questions about your plans, shows labeled sample answers until its AI key is connected.',
+        'There are no automated tests, and I haven’t yet watched people use it or tested it with a screen reader.',
+        'Saved places stay in one browser.',
+      ],
+      nextSteps: [
+        'Connect Ask the Wizard, set usage limits and put the app online.',
+        'Watch five people use it, then fix the first thing that trips them up.',
+        'Add tests for the place search and forecast.',
+        'Suggest the best time to go for a run or a walk.',
+      ],
+    },
+  },
+  {
     slug: 'daffodil',
     name: 'Daffodil',
     category: 'AI-assisted gardening',
@@ -268,88 +381,6 @@ chat_responses.append(ai_response)`,
         'Get it running again with fictional sample data and a one-command setup.',
         'Save each report in a single transaction, and test that a failure leaves nothing behind.',
         'Fix the charts route and add real screenshots.',
-      ],
-    },
-  },
-  {
-    slug: 'weather-wizard',
-    name: 'Weather Wizard',
-    category: 'Weather and external data',
-    summary: 'A small React app that checks a pair of coordinates and shows the current weather there.',
-    status: 'archived',
-    statusLabel: 'Built in 2024',
-    featured: false,
-    confirmedStack: ['React 18', 'JavaScript', 'Vite', 'OpenWeather API'],
-    links: { source: 'https://github.com/laura-mahoney/weather-app' },
-    screenshots: [
-      {
-        src: '/images/projects/weather-wizard.jpg',
-        srcSmall: '/images/projects/weather-wizard-800.jpg',
-        width: 1280,
-        height: 799,
-        alt: 'Weather Wizard: a glowing purple and blue panel with latitude and longitude boxes, a Submit button, and results showing the temperature and scattered clouds.',
-        caption: 'The app running in December 2026, with sample weather data.',
-      },
-    ],
-    diagram: {
-      kind: 'flow',
-      caption: 'One lookup, from the form to the result.',
-      steps: [
-        { title: 'Form', detail: 'Takes a latitude and a longitude', state: 'built' },
-        { title: 'Validation', detail: 'Stops values that are out of range', state: 'built' },
-        { title: 'useWeather', detail: 'Requests current conditions from OpenWeather', state: 'built' },
-        { title: 'Result', detail: 'Shows the weather, or an error', state: 'built' },
-      ],
-    },
-    caseStudy: {
-      problem:
-        'This is a deliberately small project about one thing: taking input from a person, calling a service I don’t control, and showing a clear result either way.',
-      contribution: 'I built the form, the validation, the data-fetching hook and the styling. The weather data comes from OpenWeather.',
-      architecture:
-        'The form checks that both coordinates are real numbers in range before anything is sent. A custom React hook, useWeather, makes the request and holds the result and any error. The page only decides what to show.',
-      decisions: [
-        {
-          title: 'Put the request in a custom hook',
-          choice: 'Keep fetching, results and errors in useWeather, away from the page.',
-          alternative: 'Fetch inside the component, or add a data-fetching library.',
-          tradeoff:
-            'The component stays simple with no extra dependency. The hook doesn’t yet track loading or cancel old requests, which a library would provide.',
-        },
-        {
-          title: 'Validate before sending',
-          choice: 'Check the ranges in the form and show an error beside each field.',
-          alternative: 'Send anything and rely on the weather service to reject it.',
-          tradeoff: 'People get specific feedback right away. The rules now live in my code and need their own tests.',
-        },
-        {
-          title: 'Ask for coordinates, not a city',
-          choice: 'Accept latitude and longitude only.',
-          alternative: 'Search by place name.',
-          tradeoff: 'It avoids a second lookup and ambiguous names, but few people know their coordinates. City search is the most useful next feature.',
-        },
-      ],
-      excerpt: {
-        file: 'src/components/WeatherForm.jsx',
-        code: `if (!latitude || isNaN(latitude) || latitude < -90 || latitude > 90) {
-  newErrors.latitude = 'Latitude must be a number between -90 and 90';
-}
-if (!longitude || isNaN(longitude) || longitude < -180 || longitude > 180) {
-  newErrors.longitude = 'Longitude must be a number between -180 and 180';
-}`,
-        note: 'Bad input is caught here, so it never becomes a network request.',
-      },
-      evidence: [
-        'In December 2026 the 2024 code still installed, built and ran without changes. I then fixed one bug I found: Fahrenheit temperatures were labeled Celsius.',
-        'Using sample data, I checked a successful lookup, an out-of-range latitude and a failed request. The invalid latitude was stopped before any request was sent.',
-        'Those were manual checks, and I didn’t test live weather data.',
-      ],
-      limitations: [
-        'There’s no loading state, and a slow response can replace a newer one.',
-        'There are no automated tests.',
-      ],
-      nextSteps: [
-        'Add a loading state and ignore out-of-date responses.',
-        'Add city search, and route requests through a small server.',
       ],
     },
   },
