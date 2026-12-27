@@ -288,7 +288,7 @@ chat_responses.append(ai_response)`,
         width: 1280,
         height: 799,
         alt: 'Weather Wizard: a glowing purple and blue panel with latitude and longitude boxes, a Submit button, and results showing the temperature and scattered clouds.',
-        caption: 'The original 2024 app running in December 2026, with sample weather data. The °C label is a known bug, listed under limitations.',
+        caption: 'The app running in December 2026, with sample weather data.',
       },
     ],
     diagram: {
@@ -339,17 +339,15 @@ if (!longitude || isNaN(longitude) || longitude < -180 || longitude > 180) {
         note: 'Bad input is caught here, so it never becomes a network request.',
       },
       evidence: [
-        'In December 2026 the original code still installed, built and ran without changes.',
+        'In December 2026 the 2024 code still installed, built and ran without changes. I then fixed one bug I found: Fahrenheit temperatures were labeled Celsius.',
         'Using sample data, I checked a successful lookup, an out-of-range latitude and a failed request. The invalid latitude was stopped before any request was sent.',
         'Those were manual checks, and I didn’t test live weather data.',
       ],
       limitations: [
-        'Temperatures are requested in Fahrenheit but labeled Celsius.',
         'There’s no loading state, and a slow response can replace a newer one.',
         'There are no automated tests.',
       ],
       nextSteps: [
-        'Correct the temperature unit.',
         'Add a loading state and ignore out-of-date responses.',
         'Add city search, and route requests through a small server.',
       ],
