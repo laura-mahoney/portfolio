@@ -5,8 +5,11 @@ export function Footer() {
     <footer className="site-footer" id="contact">
       <div className="wrap">
         <h2>Get in touch</h2>
-        <p>LinkedIn is the best way to reach me. My code is on GitHub.</p>
+        <p>Email me or find me on LinkedIn. My code is on GitHub.</p>
         <ul className="contact-links">
+          <li>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </li>
           <li>
             <a href={site.linkedin}>LinkedIn</a>
           </li>

@@ -4,6 +4,9 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { JSDOM } from 'jsdom';
 
+// The only email address that may appear on the site.
+const publicEmail = 'lauracamillemahoney@gmail.com';
+
 const files = (await readdir('dist', { recursive: true })).filter((f) => /\.(html|js|css|svg)$/.test(f));
 const pages = files.filter((f) => f.endsWith('.html'));
 const docs = new Map();
@@ -29,7 +32,7 @@ for (const [file, doc] of docs) {
   }
   for (const a of doc.querySelectorAll('a')) {
     const href = a.getAttribute('href');
-    if (href.startsWith('https://')) continue;
+    if (href.startsWith('https://') || href === `mailto:${publicEmail}`) continue;
     const [pathname, hash] = href.split('#');
     const target = pathname ? docs.get(pageFor(pathname)) : doc;
     if (!target) fail(`broken link ${href}`);
@@ -44,7 +47,7 @@ const forbidden = {
   'private repository': /github\.com\/laura-mahoney\/meridian/,
 };
 for (const f of files) {
-  const text = await readFile(path.join('dist', f), 'utf8');
+  const text = (await readFile(path.join('dist', f), 'utf8')).replaceAll(publicEmail, '');
   for (const [name, pattern] of Object.entries(forbidden)) if (pattern.test(text)) problems.push(`${f}: contains ${name}`);
 }
 

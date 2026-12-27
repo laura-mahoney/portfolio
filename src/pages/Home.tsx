@@ -56,6 +56,17 @@ export function Home() {
           {about.paragraphs.map((text) => (
             <p key={text}>{text}</p>
           ))}
+          <section className="experience">
+            <h3>
+              {about.experience.role}, {about.experience.company}
+            </h3>
+            <p className="experience-dates">{about.experience.dates}</p>
+            <ul className="plain-list">
+              {about.experience.highlights.map((text) => (
+                <li key={text}>{text}</li>
+              ))}
+            </ul>
+          </section>
           <dl>
             {about.skills.map((skill) => (
               <div key={skill.area}>

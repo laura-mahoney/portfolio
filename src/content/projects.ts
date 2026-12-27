@@ -221,7 +221,7 @@ chat_responses.append(ai_response)`,
       problem:
         'Shelter volunteers work in shifts, so whoever arrives next needs to know how each dog is doing: what it practiced, who it played with and anything to watch for. Pupdates keeps those handover notes in one place, organized by shift and by dog.',
       contribution:
-        'I designed the data model and built the Flask application, templates and charts in 2017. In 2024 I came back to it to update its dependencies and parts of the sign-in and database setup.',
+        'I built the whole application by myself in 2017: the data model, the Flask server, the templates and the charts. In 2024 I came back to it to update its dependencies and parts of the sign-in and database setup.',
       architecture:
         'Flask handles the pages and PostgreSQL stores the records through SQLAlchemy. When a volunteer submits a dog’s report, the page sends it in the background and the server writes the notes, activities, training scores and playmates. A dog’s profile then turns that history into a training chart and a graph of its playmates.',
       decisions: [
