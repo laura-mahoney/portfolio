@@ -432,7 +432,4 @@ export const projects: Project[] = [
   },
 ];
 
-/** Shown last on the home page, with its diagram of what's built and planned. */
-export const currentProject = projects.find((p) => p.status === 'in-development')!;
-export const finishedProjects = projects.filter((p) => p !== currentProject);
 export const findProject = (slug: string | undefined) => projects.find((p) => p.slug === slug);

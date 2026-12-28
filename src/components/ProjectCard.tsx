@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import type { Project } from '../types/project';
+import { Placeholder } from './Placeholder';
 import { ScreenshotImage } from './ProjectMedia';
 
 export function ProjectCard({ project }: { project: Project }) {
@@ -35,7 +36,11 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
       </div>
       <div className="card-media">
-        {cover && <ScreenshotImage shot={cover} sizes="(min-width: 820px) 580px, 90vw" />}
+        {cover ? (
+          <ScreenshotImage shot={cover} sizes="(min-width: 820px) 580px, 90vw" />
+        ) : (
+          <Placeholder />
+        )}
       </div>
     </article>
   );
