@@ -84,24 +84,24 @@ export const projects: Project[] = [
     status: 'in-development',
     statusLabel: 'Built in 2024, rebuilt in 2026',
     featured: false,
-    confirmedStack: ['React 18', 'JavaScript', 'Node.js', 'CSS animation', 'Canvas', 'OpenWeather API'],
+    confirmedStack: ['React 18', 'JavaScript', 'Node.js', 'WebGL', 'Canvas', 'CSS animation', 'OpenWeather API'],
     links: { source: 'https://github.com/laura-mahoney/weather-app' },
     screenshots: [
       {
-        src: '/images/projects/weather-wizard-day.jpg',
-        srcSmall: '/images/projects/weather-wizard-day-800.jpg',
+        src: '/images/projects/weather-wizard-sydney.jpg',
+        srcSmall: '/images/projects/weather-wizard-sydney-800.jpg',
         width: 1280,
-        height: 799,
-        alt: 'Weather Wizard showing Portland, Oregon: a large smiling sun with clouds around it reads 45 degrees, overcast clouds. A slider below previews the next 12 hours.',
-        caption: 'Live weather for Portland, Oregon, in December 2026.',
+        height: 800,
+        alt: 'Weather Wizard showing Sydney, Australia: a sun shaped like a mood ring, swirling pink, gold and green in a silver setting, wears sunglasses and reads 86 degrees, clear sky. A slider below previews the next 12 hours.',
+        caption: 'Live weather for Sydney, Australia, in December 2026.',
       },
       {
-        src: '/images/projects/weather-wizard-storm.jpg',
-        srcSmall: '/images/projects/weather-wizard-storm-800.jpg',
+        src: '/images/projects/weather-wizard-fairbanks.jpg',
+        srcSmall: '/images/projects/weather-wizard-fairbanks-800.jpg',
         width: 1280,
-        height: 799,
-        alt: 'The same page at night in a thunderstorm: rain falls across a dark purple sky, and the moon looks worried.',
-        caption: 'A thunderstorm at night, shown with the app’s preview mode. The Wizard gets nervous.',
+        height: 800,
+        alt: 'The same page for Fairbanks, Alaska, at night: the mood ring moon has turned violet and pink, its cheeks are blue, and it reads minus 15 degrees.',
+        caption: 'Live weather for Fairbanks, Alaska, minutes earlier. At 15 below zero, the stone turns violet and the moon’s cheeks turn blue.',
       },
       {
         src: '/images/projects/weather-wizard-2024.jpg',
@@ -119,7 +119,7 @@ export const projects: Project[] = [
         { title: 'Place search', detail: 'Takes a city, a ZIP code or your location', state: 'built' },
         { title: 'Node server', detail: 'Calls OpenWeather and keeps the key private', state: 'built' },
         { title: 'Forecast', detail: 'Sorts weather codes into eight kinds of weather', state: 'built' },
-        { title: 'Scene', detail: 'Sets the sky, glow and expression to match', state: 'built' },
+        { title: 'Scene', detail: 'Sets the sky, stone and expression to match', state: 'built' },
       ],
     },
     caseStudy: {
@@ -128,7 +128,7 @@ export const projects: Project[] = [
       contribution:
         'I led the concept, design direction and product decisions, and built the new version with Claude Code. The 2024 original was my own small React project. The weather data comes from OpenWeather.',
       architecture:
-        'The page asks a small Node server for places and forecasts, and the server talks to OpenWeather. Each forecast reading becomes one of eight kinds of weather, by day or night. That one value sets the sky, clouds, rain and lightning, while the temperature sets the glow and both shape the Wizard’s expression. Rain, snow, stars and lightning are drawn on a canvas, and the rest is CSS.',
+        'The page asks a small Node server for places and forecasts, and the server talks to OpenWeather. Each forecast reading becomes one of eight kinds of weather, by day or night. That one value sets the sky, clouds, rain and lightning, while the temperature sets the mood ring’s color and both shape the Wizard’s expression. A small WebGL shader draws the swirling stone, a canvas draws the rain, snow, stars and lightning, and the rest is CSS.',
       decisions: [
         {
           title: 'Let one character carry the forecast',
@@ -138,8 +138,8 @@ export const projects: Project[] = [
             'You get the feeling of the weather right away, but there’s less room for detail. The exact numbers and the next 12 hours sit on and below it.',
         },
         {
-          title: 'Make the glow a mood ring',
-          choice: 'The glow around the sun or moon follows the temperature, from violet when it’s freezing through green to red when it’s hot. The sun or moon itself shows the weather.',
+          title: 'Make the sun and moon a mood ring',
+          choice: 'The stone and its glow follow the temperature, from violet when it’s freezing through green to red when it’s hot. The stone also warms where you touch it. The sky, clouds and rain show the weather.',
           alternative: 'Use one color theme for each kind of weather.',
           tradeoff:
             'A cold sunny day and a hot one look different, but like a real mood ring, you have to learn what the colors mean. The temperature is always written out too.',
@@ -170,7 +170,7 @@ export const projects: Project[] = [
         note: 'Each lookup gets a number, and only the latest one may update the page. A slow answer for an earlier city can’t replace a newer one.',
       },
       evidence: [
-        'In December 2026 I looked up Portland, Oregon with live data, and previewed later hours with the keyboard.',
+        'In December 2026 I looked up Portland, Rio de Janeiro, Fairbanks and Sydney with live data, previewed later hours with the keyboard, and switched between Fahrenheit and Celsius.',
         'The server returned no matches for a made-up city, and rejected a latitude of 120 with a clear message.',
         'The production build succeeds, passes linting, and contains neither the weather key nor the preview tools.',
       ],
