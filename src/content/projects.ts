@@ -91,20 +91,20 @@ export const projects: Project[] = [
     },
     screenshots: [
       {
+        src: '/images/projects/weather-wizard-honolulu.jpg',
+        srcSmall: '/images/projects/weather-wizard-honolulu-800.jpg',
+        width: 1280,
+        height: 800,
+        alt: 'Weather Wizard showing Honolulu at night: a moon shaped like a mood ring, swirling purple and blue in a silver setting, sleeps under the stars and reads 71 degrees, clear sky. Dark glass cards hold the search, a question box for the Wizard and a slider for the next 12 hours.',
+        caption: 'Live weather for Honolulu, Hawaii, on a clear night in December 2026. The moon is asleep.',
+      },
+      {
         src: '/images/projects/weather-wizard-sydney.jpg',
         srcSmall: '/images/projects/weather-wizard-sydney-800.jpg',
         width: 1280,
         height: 800,
-        alt: 'Weather Wizard showing Sydney, Australia: a smiling sun shaped like a mood ring, swirling gold and orange in a silver setting, reads 77 degrees, clear sky. Frosted cards hold the search, a question box for the Wizard and a slider for the next 12 hours.',
-        caption: 'Live weather for Sydney, Australia, in December 2026.',
-      },
-      {
-        src: '/images/projects/weather-wizard-fairbanks.jpg',
-        srcSmall: '/images/projects/weather-wizard-fairbanks-800.jpg',
-        width: 1280,
-        height: 800,
-        alt: 'The same page for Fairbanks, Alaska, at night: the mood ring moon swirls blue and violet under the stars, shivers, and reads minus 9 degrees.',
-        caption: 'Live weather for Fairbanks, Alaska, moments later. It’s night and 9 below zero, so the stone turns blue and violet and the moon shivers.',
+        alt: 'The same page for Sydney, Australia, in daylight: a smiling sun shaped like a mood ring, swirling gold and orange in a silver setting, reads 77 degrees, clear sky. Frosted cards hold the search, a question box for the Wizard and a slider for the next 12 hours.',
+        caption: 'Live weather for Sydney, Australia. In daylight, the sky turns light blue and the stone turns gold and orange.',
       },
       {
         src: '/images/projects/weather-wizard-2024.jpg',
@@ -176,7 +176,7 @@ export const projects: Project[] = [
         note: 'The forecast comes from the visitor’s browser, so the server accepts only numbers in a sensible range and writes the descriptions itself. That way, nobody can hide instructions for the model in the readings.',
       },
       evidence: [
-        'In December 2026 I looked up Sydney and Fairbanks on the live site, previewed later hours with the keyboard, and switched to Celsius.',
+        'In December 2026 I looked up Honolulu, Sydney and Fairbanks on the live site, previewed later hours with the keyboard, and switched to Celsius.',
         'The live server rejected a latitude of 120, and a forecast with text where a number belongs, each with a clear message.',
         'The production build succeeds, passes linting, and contains neither the AI key nor the preview tools.',
       ],
