@@ -1,3 +1,5 @@
+import type { IconName } from '../components/Icon';
+
 /** Site-wide copy and contact links. */
 export const site = {
   name: 'Laura Mahoney',
@@ -18,55 +20,104 @@ export const site = {
   year: 2026,
 };
 
+/** `title` is the bold part people skim, and `detail` finishes the thought. */
+type Entry = { title: string; detail: string };
+type Job = { icon: IconName; company: string; role: string; dates: string; highlights: Entry[] };
+type Skill = { icon: IconName; area: string; items: string };
+
+const experience: Job[] = [
+  {
+    icon: 'megaphone',
+    company: 'Change.org',
+    role: 'Senior Software Engineer, Starter Onboarding',
+    dates: 'September 2024 to December 2026',
+    highlights: [
+      {
+        title: 'AI-assisted petition editor',
+        detail:
+          'Led it from start to finish: wrote the product requirements and technical design, built prototypes for two rounds of user research and a pilot, and built the ideas we chose for production.',
+      },
+      {
+        title: 'Start a Recommended Petition',
+        detail: 'Led a feature where people describe an issue and choose from three AI-generated options.',
+      },
+      {
+        title: 'Prompts and integrations',
+        detail: 'Developed and evaluated prompts in LangSmith, and built the GraphQL integrations with the LLM service.',
+      },
+      {
+        title: 'A/B tests on petition creation',
+        detail:
+          'In one, the winning version raised the share of petition starters who included a specific personal story from 21% to 30%.',
+      },
+    ],
+  },
+  {
+    icon: 'house',
+    company: 'HomeLight',
+    role: 'Senior Full Stack Software Engineer',
+    dates: 'February 2020 to November 2023, senior from July 2022',
+    highlights: [
+      {
+        title: 'Client dashboard',
+        detail:
+          'Worked with the consumer team to launch it. Meetings scheduled from leads rose 14%, and the number of returning users doubled.',
+      },
+      {
+        title: 'Move Safe certification',
+        detail: 'Delivered the certification, which added 20,000 agent sign-ups in two months.',
+      },
+      {
+        title: 'Third-party API integrations',
+        detail: 'Led integrations that saved more than $100,000 a year.',
+      },
+    ],
+  },
+  {
+    icon: 'bank',
+    company: 'LendStreet',
+    role: 'Full Stack Software Engineer',
+    dates: 'October 2017 to December 2019',
+    highlights: [
+      {
+        title: 'Loan growth',
+        detail:
+          'Led projects on a small engineering team, working with business and product to increase loan originations by 30%.',
+      },
+      {
+        title: 'Monolith to microservices',
+        detail: 'Rewrote a legacy system using Angular and Ruby on Rails.',
+      },
+      { title: 'Loan funding', detail: 'Automated the process and improved security.' },
+    ],
+  },
+];
+
+const education: Entry[] = [
+  { title: 'Foundations of Large Language Models', detail: 'Harvard Extension School, starting January 2027' },
+  { title: 'Data Structures and Algorithms', detail: 'UC Berkeley Extension, starting January 2027' },
+  { title: 'Software Engineering Fellowship', detail: 'Hackbright Academy, 2017' },
+  { title: 'B.A. in Architecture', detail: 'University of California, Berkeley' },
+];
+
+const skills: Skill[] = [
+  { icon: 'window', area: 'Product engineering', items: 'React, TypeScript, Ruby on Rails, GraphQL' },
+  { icon: 'sparkle', area: 'Applied AI', items: 'LLM integration in production, prompt evaluation with LangSmith' },
+  {
+    icon: 'database',
+    area: 'Backend and data',
+    items: 'Python, Flask, FastAPI, PostgreSQL and SQLAlchemy, in my own projects',
+  },
+  { icon: 'compass', area: 'Going deeper', items: 'Agent architecture, evaluation, durable workflows' },
+];
+
 export const about = {
-  paragraphs: [
-    'I’ve spent about nine years shipping software people use. Most recently I led engineering on AI features at Change.org that help people write petitions. Before that I worked in property technology at HomeLight and in fintech at LendStreet.',
+  lead: 'I’ve spent about nine years shipping software people use. Most recently I led engineering on AI features at Change.org that help people write petitions.',
+  approach:
     'I care about the product as much as the code: what someone is trying to do, what happens when a step fails, and whether the result can be trusted.',
-  ],
-  experience: [
-    {
-      role: 'Senior Software Engineer, Starter Onboarding',
-      company: 'Change.org',
-      dates: 'September 2024 to December 2026',
-      highlights: [
-        'Led an AI-assisted petition editor from start to finish: wrote the product requirements and technical design, built prototypes for two rounds of user research and a pilot, and built the ideas we chose for production.',
-        'Led Start a Recommended Petition, where people describe an issue and choose from three AI-generated options.',
-        'Developed and evaluated prompts in LangSmith, and built the GraphQL integrations with the LLM service.',
-        'Ran A/B tests on petition creation. In one, the winning version raised the share of petition starters who included a specific personal story from 21% to 30%.',
-      ],
-    },
-    {
-      role: 'Senior Full Stack Software Engineer',
-      company: 'HomeLight',
-      dates: 'February 2020 to November 2023, senior from July 2022',
-      highlights: [
-        'Worked with the consumer team to launch a client dashboard. Meetings scheduled from leads rose 14%, and the number of returning users doubled.',
-        'Delivered the Move Safe certification, which added 20,000 agent sign-ups in two months.',
-        'Led third-party API integrations that saved more than $100,000 a year.',
-      ],
-    },
-    {
-      role: 'Full Stack Software Engineer',
-      company: 'LendStreet',
-      dates: 'October 2017 to December 2019',
-      highlights: [
-        'Led projects on a small engineering team, working with business and product to increase loan originations by 30%.',
-        'Rewrote a legacy monolith as microservices, using Angular and Ruby on Rails.',
-        'Automated loan funding and improved security.',
-      ],
-    },
-  ],
-  education: [
-    'Starting January 2027: Foundations of Large Language Models at Harvard Extension School, and Data Structures and Algorithms at UC Berkeley Extension.',
-    'Software Engineering Fellowship, Hackbright Academy, 2017.',
-    'B.A. in Architecture, University of California, Berkeley.',
-  ],
-  skills: [
-    { area: 'Product engineering', items: 'React, TypeScript, Ruby on Rails, GraphQL' },
-    { area: 'Applied AI', items: 'LLM integration in production, prompt evaluation with LangSmith' },
-    { area: 'Backend and data (my own projects)', items: 'Python, Flask, FastAPI, PostgreSQL, SQLAlchemy' },
-    { area: 'Going deeper', items: 'Agent architecture, evaluation, durable workflows' },
-  ],
+  skills,
+  experience,
+  education,
   personal:
-    'Outside of work, I love cooking, running, the beach, a good mat workout, and exploring New York with my dog, Percy, who is by my side for most adventures. I also enjoy working on my own personal projects.',
+    'I love cooking, running, the beach, a good mat workout, and exploring New York with my dog, Percy, who is by my side for most adventures. I also enjoy working on my own personal projects.',
 };

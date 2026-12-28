@@ -95,8 +95,8 @@ export const projects: Project[] = [
         srcSmall: '/images/projects/weather-wizard-honolulu-800.jpg',
         width: 1280,
         height: 800,
-        alt: 'Weather Wizard showing Honolulu at night: a moon shaped like a mood ring, swirling purple and blue in a silver setting, sleeps under the stars and reads 71 degrees, clear sky. Dark glass cards hold the search, a question box for the Wizard and a slider for the next 12 hours.',
-        caption: 'Live weather for Honolulu, Hawaii, on a clear night in December 2026. The moon is asleep.',
+        alt: 'Weather Wizard showing Honolulu at night: a moon shaped like a mood ring, swirling purple and blue in a silver setting, sleeps under the stars and reads 71 degrees, clear sky. A row of saved places shows a small sun or moon for Honolulu, San Francisco, Dubai, Tokyo and Paris. Dark glass cards hold the search, a question box for the Wizard and a slider for the next 12 hours.',
+        caption: 'Live weather for Honolulu, Hawaii, on a clear night in December 2026. Each saved place gets its own small sun or moon: it’s sunny in Dubai and raining in Paris.',
       },
       {
         src: '/images/projects/weather-wizard-sydney.jpg',

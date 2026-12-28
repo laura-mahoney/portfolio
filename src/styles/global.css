@@ -106,19 +106,26 @@ main:focus { outline: none; }
 .card-media img { width: 100%; border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px rgb(0 0 0 / 8%), 0 1rem 2.5rem rgb(0 0 0 / 16%); transition: transform 300ms ease; }
 .card:hover .card-media > img { transform: translateY(-4px); }
 
-.about { display: grid; gap: 1.75rem 2.5rem; margin-top: var(--space-section); }
-.about::before { content: ''; grid-column: 1 / -1; height: 1px; margin-bottom: clamp(1rem, 3vw, 1.75rem); background: var(--line); }
-.about-body > p { max-width: 36rem; font-size: 1.1875rem; }
-.about-body > p:first-child { max-width: none; font-size: clamp(1.375rem, 2.3vw, 1.75rem); line-height: 1.38; letter-spacing: -0.015em; }
-.about-body > p + p { margin-top: 1.1rem; }
-.about-body > dl + p { margin-top: 2.75rem; }
-.experience { margin-top: 3.25rem; }
-.experience-dates { margin-block: 0.1rem 1rem; color: var(--ink-soft); }
-.experience .plain-list { color: var(--ink-soft); }
-.education { margin-top: 1rem; }
-.about dl { margin-top: 3rem; border-bottom: 1px solid var(--line); }
-.about dl > div { display: grid; gap: 0.1rem 1.25rem; padding-block: 0.9rem; border-top: 1px solid var(--line); }
-.about dd { color: var(--ink-soft); }
+.about { margin-top: var(--space-section); }
+.about-row { display: grid; gap: 1.5rem 2.5rem; padding-block: clamp(2rem, 4vw, 2.75rem); border-top: 1px solid var(--line); }
+.about-intro { padding-top: clamp(2.5rem, 5vw, 3.75rem); }
+.about-lead { font-size: clamp(1.375rem, 2.3vw, 1.75rem); line-height: 1.38; letter-spacing: -0.015em; }
+.about-approach { max-width: 38rem; margin-top: 1.1rem; color: var(--ink-soft); }
+.icon { display: block; width: 1.5rem; height: 1.5rem; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.icon-tile { display: grid; flex: none; place-items: center; width: 3rem; height: 3rem; border-radius: 12px; background: color-mix(in srgb, var(--accent) 14%, var(--bg)); }
+.skills { display: grid; gap: 2rem 2.5rem; padding-block: 0.5rem clamp(2.75rem, 5vw, 3.75rem); }
+.skills h3 { margin-top: 0.9rem; font-size: 1.0625rem; }
+.skills p { margin-top: 0.3rem; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-soft); }
+.about-head { display: flex; gap: 1rem; }
+.about-head > div { padding-top: 0.55rem; }
+.about-head h3 { font-size: 1.375rem; }
+.about-role { margin-top: 0.4rem; line-height: 1.4; color: var(--accent); }
+.about-dates { margin-top: 0.35rem; font-size: 0.9375rem; line-height: 1.45; color: var(--ink-soft); }
+.about-detail { padding-top: 0.55rem; }
+.about-detail p { max-width: 40rem; color: var(--ink-soft); }
+.entries { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.6rem 2.5rem; }
+.entries h4 { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
+.entries p { margin-top: 0.2rem; font-size: 1rem; line-height: 1.55; }
 dt { font-weight: 500; }
 
 /* Diagrams: solid = in the code today, dashed = planned */
@@ -178,7 +185,7 @@ figcaption { margin-top: 1rem; max-width: 46rem; font-size: 0.9375rem; color: va
 
 @media (min-width: 620px) {
   .decision dl { grid-template-columns: 6.5rem 1fr; }
-  .about dl > div { grid-template-columns: 11rem 1fr; }
+  .skills { grid-template-columns: 1fr 1fr; }
   .diagram .flow { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 820px) {
@@ -188,7 +195,8 @@ figcaption { margin-top: 1rem; max-width: 46rem; font-size: 0.9375rem; color: va
   .card-media { align-self: end; padding: 3.25rem 3.25rem 0 0; }
   .card-media:has(.flow) { align-self: center; }
   .card-media .flow { padding-bottom: 3.25rem; }
-  .about { grid-template-columns: 1fr 2.1fr; }
+  .about-row { grid-template-columns: 1fr 1.9fr; }
+  .skills { grid-template-columns: repeat(4, 1fr); }
   .cs-header { grid-template-columns: 1fr 18rem; gap: 4rem; }
   .cs-section { grid-template-columns: 1fr 2.6fr; padding-block: 2.75rem; }
   .diagram .flow { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }

@@ -1,8 +1,43 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { DiagramFigure } from '../components/Diagrams';
+import { Icon, type IconName } from '../components/Icon';
 import { ProjectCard } from '../components/ProjectCard';
 import { featuredProject, otherProjects } from '../content/projects';
 import { about, site } from '../content/site';
+
+type AboutRowProps = { icon: IconName; title: string; role?: string; dates?: string; children: ReactNode };
+
+function AboutRow({ icon, title, role, dates, children }: AboutRowProps) {
+  return (
+    <section className="about-row">
+      <div className="about-head">
+        <span className="icon-tile">
+          <Icon name={icon} />
+        </span>
+        <div>
+          <h3>{title}</h3>
+          {role && <p className="about-role">{role}</p>}
+          {dates && <p className="about-dates">{dates}</p>}
+        </div>
+      </div>
+      <div className="about-detail">{children}</div>
+    </section>
+  );
+}
+
+function Entries({ entries }: { entries: { title: string; detail: string }[] }) {
+  return (
+    <ul className="entries">
+      {entries.map((entry) => (
+        <li key={entry.title}>
+          <h4>{entry.title}</h4>
+          <p>{entry.detail}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function Home() {
   return (
@@ -56,42 +91,35 @@ export function Home() {
       </section>
 
       <section id="about" className="about wrap">
-        <h2>About</h2>
-        <div className="about-body">
-          {about.paragraphs.map((text) => (
-            <p key={text}>{text}</p>
-          ))}
-          {about.experience.map((job) => (
-            <section className="experience" key={job.company}>
-              <h3>
-                {job.role}, {job.company}
-              </h3>
-              <p className="experience-dates">{job.dates}</p>
-              <ul className="plain-list">
-                {job.highlights.map((text) => (
-                  <li key={text}>{text}</li>
-                ))}
-              </ul>
-            </section>
-          ))}
-          <section className="experience">
-            <h3>Education</h3>
-            <ul className="plain-list education">
-              {about.education.map((text) => (
-                <li key={text}>{text}</li>
-              ))}
-            </ul>
-          </section>
-          <dl>
-            {about.skills.map((skill) => (
-              <div key={skill.area}>
-                <dt>{skill.area}</dt>
-                <dd>{skill.items}</dd>
-              </div>
-            ))}
-          </dl>
-          <p>{about.personal}</p>
+        <div className="about-row about-intro">
+          <h2>About</h2>
+          <div>
+            <p className="about-lead">{about.lead}</p>
+            <p className="about-approach">{about.approach}</p>
+          </div>
         </div>
+
+        <ul className="skills">
+          {about.skills.map((skill) => (
+            <li key={skill.area}>
+              <Icon name={skill.icon} />
+              <h3>{skill.area}</h3>
+              <p>{skill.items}</p>
+            </li>
+          ))}
+        </ul>
+
+        {about.experience.map((job) => (
+          <AboutRow key={job.company} icon={job.icon} title={job.company} role={job.role} dates={job.dates}>
+            <Entries entries={job.highlights} />
+          </AboutRow>
+        ))}
+        <AboutRow icon="cap" title="Education">
+          <Entries entries={about.education} />
+        </AboutRow>
+        <AboutRow icon="paw" title="Outside of work">
+          <p>{about.personal}</p>
+        </AboutRow>
       </section>
     </>
   );
