@@ -23,9 +23,16 @@ export function ProjectCard({ project }: { project: Project }) {
           <br />
           {project.statusLabel}
         </p>
-        <span className="card-more" aria-hidden="true">
-          View case study
-        </span>
+        <div className="card-actions">
+          <span className="card-more" aria-hidden="true">
+            View case study
+          </span>
+          {project.links?.liveDemo && (
+            <a className="card-live" href={project.links.liveDemo} aria-label={`Open the live app: ${project.name}`}>
+              Open the live app
+            </a>
+          )}
+        </div>
       </div>
       <div className={project.cardCrops ? 'card-media has-crops' : 'card-media'}>
         <CardMedia project={project} />

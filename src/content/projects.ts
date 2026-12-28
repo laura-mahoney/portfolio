@@ -193,11 +193,14 @@ export const projects: Project[] = [
     name: 'Daffodil',
     category: 'AI-assisted gardening',
     summary: 'A gardening chatbot that streams plant-care answers as they’re written.',
-    status: 'archived',
-    statusLabel: 'Built in 2024',
+    status: 'available',
+    statusLabel: 'Built in 2024, updated in 2026',
     featured: false,
     confirmedStack: ['Python', 'FastAPI', 'WebSockets', 'OpenAI API', 'Jinja2', 'Bootstrap'],
-    links: { source: 'https://github.com/laura-mahoney/daffodil-chatbot' },
+    links: {
+      source: 'https://github.com/laura-mahoney/daffodil-chatbot',
+      liveDemo: 'https://daffodil-chatbot-1.onrender.com',
+    },
     screenshots: [
       {
         src: '/images/projects/daffodil-chat.jpg',
@@ -205,7 +208,7 @@ export const projects: Project[] = [
         width: 1600,
         height: 810,
         alt: 'Daffodil’s chat page. Someone asks how to take care of roses and gets a long answer covering planting, watering, feeding and pruning.',
-        caption: 'The running app in May 2024. Look closely at the reply and you can see split words such as “R oses”, explained below.',
+        caption: 'The first version, in May 2024. Look closely at the reply and you can see split words such as “R oses”, a bug I’ve since fixed.',
       },
       {
         src: '/images/projects/daffodil-image.jpg',
@@ -213,7 +216,7 @@ export const projects: Project[] = [
         width: 1600,
         height: 813,
         alt: 'Daffodil’s image page showing a generated picture of a pink flower.',
-        caption: 'The separate image page, which generates a picture from a text prompt.',
+        caption: 'The separate image page in May 2024, which generates a picture from a text prompt.',
       },
     ],
     cardCrops: [
@@ -235,7 +238,7 @@ export const projects: Project[] = [
       caption: 'One chat message, from the browser to the model and back.',
       steps: [
         { title: 'Chat page', detail: 'Sends the question over a WebSocket', state: 'built' },
-        { title: 'FastAPI', detail: 'Adds it to the conversation history', state: 'built' },
+        { title: 'FastAPI', detail: 'Checks the limits and adds the conversation so far', state: 'built' },
         { title: 'OpenAI', detail: 'Answers under a plant-care system prompt', state: 'built' },
         { title: 'Stream', detail: 'Forwards each piece of text as it arrives', state: 'built' },
       ],
@@ -251,16 +254,16 @@ export const projects: Project[] = [
         {
           title: 'Stream replies over a WebSocket',
           choice: 'Send text to the browser as the model produces it.',
-          alternative: 'Submit a form and wait for the whole answer. That earlier route is still in the code.',
+          alternative: 'Submit a form and wait for the whole answer, as an earlier version did.',
           tradeoff:
-            'Streaming feels faster, but the browser has to reassemble the text. Mine trimmed each piece and guessed where spaces belonged, which is why some words are split in the screenshot. Appending each piece unchanged would fix it.',
+            'Streaming feels faster, but the browser has to reassemble the text. My first version trimmed each piece and guessed where spaces belonged, which split words, as in the screenshot. Now each piece is added unchanged.',
         },
         {
-          title: 'Keep the conversation in memory',
-          choice: 'Store history in one list on the server.',
-          alternative: 'Store it per visitor, in a session or a database.',
+          title: 'Give each visitor a private conversation',
+          choice: 'Keep the history with each visitor’s connection, in memory.',
+          alternative: 'Save conversations in a database, tied to a session or an account.',
           tradeoff:
-            'It was the quickest way to a working prototype, but everyone shares one history and a restart clears it. Streamed replies also never go back into the model’s context.',
+            'My first version kept one list on the server, so every visitor shared it. Now nobody sees anyone else’s chat and the app doesn’t save it, but if the connection drops, Daffodil forgets the conversation. The page says so when that happens.',
         },
         {
           title: 'Render pages on the server',
@@ -271,27 +274,27 @@ export const projects: Project[] = [
       ],
       excerpt: {
         file: 'main.py',
-        code: `ai_response = ''
-for chunk in response:
-    if chunk.choices[0].delta.content is not None:
-        ai_response += chunk.choices[0].delta.content
-        await websocket.send_text(chunk.choices[0].delta.content)
-chat_responses.append(ai_response)`,
-        note: 'The streaming loop. The finished reply is saved for display, but not to the history sent to the model.',
+        code: `async for chunk in stream:
+    text = chunk.choices[0].delta.content if chunk.choices else None
+    if text:
+        reply += text
+        await websocket.send_json({"type": "delta", "text": text})`,
+        note: 'The streaming loop. Each piece goes to the browser untouched, and the finished reply joins the history sent with the next question.',
       },
       evidence: [
-        'The screenshots come from the running app in May 2024.',
-        'I reviewed the source again in December 2026. I haven’t retested the chat since then.',
+        'The app is live, and anyone can try it.',
+        'Automated tests cover private conversations, exact spacing, error messages and usage limits, using a stand-in for OpenAI.',
+        'The screenshots show the first version, from May 2024.',
       ],
       limitations: [
-        'There are no automated tests.',
-        'Conversations aren’t private to each visitor, so I don’t link to a live demo.',
-        'If the model provider fails, the chat shows the raw error and disconnects.',
+        'Conversations aren’t saved, so reloading the page starts a new one.',
+        'All visitors share a daily limit, so a busy day could use it up for everyone.',
+        'Usage counts live in memory, so a restart resets them.',
+        'The tests don’t check the quality of the plant advice.',
       ],
       nextSteps: [
-        'Give each visitor their own conversation, and include past replies in the model’s context.',
-        'Fix the word spacing and handle disconnects cleanly.',
-        'Add a usage limit before sharing a public demo.',
+        'Keep usage counts somewhere that survives a restart.',
+        'Check answers against a set of common plant-care questions.',
       ],
     },
   },
