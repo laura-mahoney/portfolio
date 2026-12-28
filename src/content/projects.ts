@@ -42,7 +42,7 @@ export const projects: Project[] = [
         width: 1280,
         height: 799,
         alt: 'The first Weather Wizard: a glowing purple panel that asks for a latitude and longitude, with plain text results.',
-        caption: 'Where it started: the 2024 version, which asked for a latitude and longitude. Shown with sample data and its temperature label corrected.',
+        caption: 'Where it started: the 2024 version, which asked for a latitude and longitude and got its weather from the OpenWeather API. Shown with sample data and its temperature label corrected.',
       },
     ],
     userFlow: {
@@ -97,7 +97,7 @@ export const projects: Project[] = [
       problem:
         'Most weather apps give you numbers, and few people feel anything about a forecast. My first version was worse: it asked for a latitude and longitude, which nobody knows. For the rebuild, I wanted the weather to feel like a mood ring from the 90s: something that changes color with the sky, so you sense the answer before you read a single number.',
       contribution:
-        'I led the concept, design direction and product decisions, and built the new version with Claude Code. The 2024 original was my own small React project. The weather comes from Open-Meteo, and the Wizard’s answers come from Claude Haiku 5.5.',
+        'I led the concept, design direction and product decisions, and built the new version with Claude Code. The 2024 original was my own small React project, built on the OpenWeather API. For the rebuild I switched to Open-Meteo, which doesn’t need a key. The Wizard’s answers come from Claude Haiku 5.5.',
       architecture:
         'The page gets places and hourly forecasts straight from Open-Meteo. Each reading becomes one of eight kinds of weather, by day or night, and that sets the sky, the stone’s colors, the rain and the lightning. The temperature nudges the stone warmer or cooler and helps choose the Wizard’s expression. A small WebGL shader draws the swirling stone, a canvas draws the rain, snow, stars and lightning, and the rest is CSS. When you ask the Wizard a question, a small Node server checks the forecast and sends both to Claude Haiku 5.5 through the Anthropic API, so the AI key never reaches the browser.',
       decisions: [
