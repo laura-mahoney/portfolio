@@ -29,7 +29,7 @@ export const about = {
       company: 'Change.org',
       dates: 'September 2024 to December 2026',
       highlights: [
-        'Led engineering for an AI-assisted petition editor, from product requirements and prototypes to production.',
+        'Led an AI-assisted petition editor from start to finish: wrote the product requirements and technical design, built prototypes for two rounds of user research and a pilot, and built the ideas we chose for production.',
         'Led Start a Recommended Petition, where people describe an issue and choose from three AI-generated options.',
         'Developed and evaluated prompts in LangSmith, and built the GraphQL integrations with the LLM service.',
         'Ran A/B tests on petition creation. In one, the winning version raised the share of petition starters who included a specific personal story from 21% to 30%.',
