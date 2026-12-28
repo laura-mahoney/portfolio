@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router';
 import { DiagramFigure } from '../components/Diagrams';
 import { ScreenshotFigure } from '../components/ProjectMedia';
 import { findProject, projects } from '../content/projects';
+import { site } from '../content/site';
 import { NotFound } from './NotFound';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -83,6 +84,7 @@ export function ProjectPage() {
               <dd>
                 <a href={links.liveDemo}>Open the live app</a>
               </dd>
+              <dd className="wake-note">{site.wakeNote}</dd>
             </div>
           )}
         </dl>

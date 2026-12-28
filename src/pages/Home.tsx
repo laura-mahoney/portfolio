@@ -66,6 +66,7 @@ export function Home() {
       </section>
 
       <section id="work" className="wrap" aria-label="Work">
+        <p className="wake-note">{site.wakeNote}</p>
         <div className="cards">
           {projects.map((project) => (
             <ProjectCard key={project.slug} project={project} />

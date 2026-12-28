@@ -24,6 +24,8 @@ export const site = {
   github: 'https://github.com/laura-mahoney',
   linkedin: 'https://www.linkedin.com/in/laura-mahoney/',
   year: 2026,
+  /** The apps run on a hosting plan that puts them to sleep when nobody is using them. */
+  wakeNote: 'Live apps can take a minute or so to wake up.',
 };
 
 /** `title` is the bold part people skim, and `detail` finishes the thought. */

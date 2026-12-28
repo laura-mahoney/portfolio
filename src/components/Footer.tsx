@@ -1,6 +1,17 @@
+import { useSyncExternalStore } from 'react';
 import { site } from '../content/site';
 
+const neverChanges = () => () => {};
+/** The built page says `site.year`, then the visitor's browser updates it. */
+const useYear = () =>
+  useSyncExternalStore(
+    neverChanges,
+    () => new Date().getFullYear(),
+    () => site.year,
+  );
+
 export function Footer() {
+  const year = useYear();
   return (
     <footer className="site-footer" id="contact">
       <div className="wrap">
@@ -17,7 +28,7 @@ export function Footer() {
           </li>
         </ul>
         <p className="copyright">
-          © {site.year} {site.name}
+          © {year} {site.name}
         </p>
       </div>
     </footer>

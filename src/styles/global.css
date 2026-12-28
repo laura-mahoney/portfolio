@@ -78,6 +78,8 @@ main:focus { outline: none; }
 .card h2 { font-size: clamp(1.875rem, 3.4vw, 2.625rem); line-height: 1.1; letter-spacing: -0.035em; }
 
 /* One panel per project, so its picture and text clearly belong together */
+.wake-note { font-size: 0.9375rem; color: var(--ink-soft); }
+#work .wake-note { margin-bottom: 1.25rem; }
 .cards { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
 .card { position: relative; display: grid; overflow: hidden; border-radius: 14px; }
 .card-text { padding: clamp(1.5rem, 4vw, 3.25rem); }

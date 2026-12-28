@@ -243,7 +243,7 @@ export const projects: Project[] = [
     statusLabel: 'Built in 2017, rebuilt in 2026',
     confirmedStack: ['Python', 'Flask', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'JavaScript', 'D3', 'pytest'],
     links: {
-      source: 'https://github.com/laura-mahoney/The-Barn/tree/redesign',
+      source: 'https://github.com/laura-mahoney/The-Barn',
       liveDemo: 'https://the-barn-w17i.onrender.com',
     },
     screenshots: [
@@ -252,8 +252,8 @@ export const projects: Project[] = [
         srcSmall: '/images/projects/pupdates-barn-800.jpg',
         width: 1280,
         height: 799,
-        alt: 'The Pupdates home page in light blue and white: a welcome with the latest shift notes, a form to start a shift, and a row of dog photos.',
-        caption: 'The live demo, with a made-up crew. Volunteers read the latest notes before they start their own shift.',
+        alt: 'The Pupdates home page in light blue and white: the latest shift, photos of the dogs that still need a pupdate, and notes from the last crew.',
+        caption: 'The live demo, with a made-up crew. Volunteers see which dogs still need a pupdate and what the last crew wrote.',
       },
       {
         src: '/images/projects/pupdates-dog.jpg',
@@ -349,7 +349,7 @@ export const projects: Project[] = [
         note: 'The table that replaced the string of scores, shortened. Its two-part key allows one score per command in each pupdate.',
       },
       evidence: [
-        'On December 28, 2026, all 73 tests passed on SQLite. They cover the database rules, the migrations and the main pages.',
+        'On December 28, 2026, all 75 tests passed on SQLite. They cover the database rules, the migrations and the main pages.',
         'The tests include two people trying to save the same dog’s pupdate. The second gets a message instead of overwriting the first.',
         'I opened the live demo’s main pages the same day, and each one loaded.',
       ],

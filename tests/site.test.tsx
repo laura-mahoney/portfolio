@@ -42,7 +42,7 @@ test('navigating to a project scrolls up and moves focus to the content', () => 
   open('/');
   fireEvent.click(screen.getByRole('link', { name: 'Daffodil' }));
   expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Daffodil');
-  expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
+  expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'instant' });
   expect(document.activeElement?.id).toBe('main');
 });
 
@@ -50,4 +50,11 @@ test.each(['/nope', '/projects/nope'])('%s shows the not-found page', (path) => 
   open(path);
   expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/doesn’t exist/);
   expect(document.title).toContain('Page not found');
+});
+
+test('the footer shows the current year', () => {
+  vi.useFakeTimers({ now: new Date(2031, 5, 1), toFake: ['Date'] });
+  open('/');
+  expect(screen.getByText(/© 2031 Laura Mahoney/)).toBeTruthy();
+  vi.useRealTimers();
 });

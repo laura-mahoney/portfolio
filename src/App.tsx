@@ -20,7 +20,8 @@ function usePageNavigation() {
     if (hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView();
     } else if (changedPage) {
-      window.scrollTo(0, 0);
+      // Instant, or the smooth scrolling in global.css shows the new page from partway down
+      window.scrollTo({ top: 0, behavior: 'instant' });
       document.getElementById('main')?.focus({ preventScroll: true });
     }
   }, [pathname, hash, key]);
