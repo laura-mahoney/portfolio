@@ -30,6 +30,6 @@ Use real screenshots of the running app. Say so in the caption if the data is sa
 
 ## Deploy
 
-Not deployed yet. `render.yaml` holds the settings for a free static site on [Render](https://render.com), and `.node-version` sets the Node version. Render runs `npm run check`, so a failing check stops the deploy.
+Live at https://lauramahoney.onrender.com. Every push to `main` deploys. `render.yaml` holds the settings for a free static site on [Render](https://render.com), and `.node-version` sets the Node version. Render runs `npm run check`, so a failing check stops the deploy.
 
 `npm run build` writes a complete HTML file for every page to `dist/`, plus `404.html`, so any static host that serves `index.html` from folders will work without redirect rules. The site expects to be at the root of its domain.

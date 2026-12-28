@@ -37,7 +37,6 @@ export type Project = {
   summary: string;
   status: ProjectStatus;
   statusLabel: string;
-  featured: boolean;
   confirmedStack: string[];
   plannedStack?: string[];
   links?: { source?: string; liveDemo?: string; recording?: string };

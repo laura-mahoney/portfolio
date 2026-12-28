@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { DiagramFigure } from '../components/Diagrams';
 import { Icon, type IconName } from '../components/Icon';
 import { ProjectCard } from '../components/ProjectCard';
-import { featuredProject, otherProjects } from '../content/projects';
+import { currentProject, finishedProjects } from '../content/projects';
 import { about, site } from '../content/site';
 
 type AboutRowProps = { icon: IconName; title: string; role?: string; dates?: string; children: ReactNode };
@@ -67,27 +67,27 @@ export function Home() {
       </section>
 
       <section id="work" className="wrap" aria-label="Work">
-        <article className="featured">
-          <div className="featured-head">
-            <h2>{featuredProject.name}</h2>
-            <div>
-              <p className="featured-summary">{featuredProject.summary}</p>
-              <p className="card-meta">
-                {featuredProject.statusLabel}. {featuredProject.confirmedStack.slice(0, 3).join(', ')}
-              </p>
-            </div>
-          </div>
-          <DiagramFigure diagram={featuredProject.diagram} />
-          <Link className="button" to={`/projects/${featuredProject.slug}`}>
-            Read the Meridian case study
-          </Link>
-        </article>
-
         <div className="cards">
-          {otherProjects.map((project) => (
+          {finishedProjects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
+
+        <article className="current">
+          <div className="current-head">
+            <h2>{currentProject.name}</h2>
+            <div>
+              <p className="current-summary">{currentProject.summary}</p>
+              <p className="card-meta">
+                {currentProject.statusLabel}. {currentProject.confirmedStack.slice(0, 3).join(', ')}
+              </p>
+            </div>
+          </div>
+          <DiagramFigure diagram={currentProject.diagram} />
+          <Link className="button" to={`/projects/${currentProject.slug}`}>
+            Read the Meridian case study
+          </Link>
+        </article>
       </section>
 
       <section id="about" className="about wrap">

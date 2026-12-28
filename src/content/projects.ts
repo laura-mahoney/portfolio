@@ -6,76 +6,6 @@ import type { Project } from '../types/project';
  */
 export const projects: Project[] = [
   {
-    slug: 'meridian',
-    name: 'Meridian AI',
-    category: 'Agentic financial research',
-    summary:
-      'A financial research assistant designed so that every figure in a report traces back to a public filing, and nothing is final until a person approves it.',
-    status: 'in-development',
-    statusLabel: 'In development',
-    featured: true,
-    confirmedStack: ['Python 3.13', 'Pydantic', 'pytest', 'mypy (strict)', 'Ruff', 'uv'],
-    plannedStack: ['SEC EDGAR data', 'LLM tool calling', 'SQLite', 'LangSmith', 'FastAPI', 'React'],
-    diagram: {
-      kind: 'flow',
-      caption: 'Meridian’s research workflow. Only the solid steps exist in the code today.',
-      steps: [
-        { title: 'Typed evidence', detail: 'Validates each financial fact and its source', state: 'built' },
-        { title: 'Command line', detail: 'Loads facts and pairs them by fiscal year', state: 'built' },
-        { title: 'Calculation', detail: 'Works out operating margin in exact decimals', state: 'planned' },
-        { title: 'Agent loop', detail: 'A model picks tools; code runs and limits them', state: 'planned' },
-        { title: 'Durable runs', detail: 'Retries failures and resumes after a restart', state: 'planned' },
-        { title: 'Human approval', detail: 'A person signs off on the cited draft', state: 'planned' },
-      ],
-    },
-    caseStudy: {
-      problem:
-        'Researching a public company means finding figures in long filings, matching fiscal years and checking the arithmetic. A general AI assistant can write a convincing summary, but one invented number or mismatched year makes it useless. Meridian starts with a single question: how has Microsoft’s operating margin changed over its last three completed fiscal years?',
-      contribution:
-        'I own the product scope, the milestones and the engineering decisions. I use Claude Code as a collaborator for scaffolding, and I’m writing the core logic myself, starting with the margin calculation and its rounding policy. Later that includes fact selection, retries and state transitions.',
-      architecture:
-        'The model will choose which tools to use, and ordinary application code will run them, check the results and enforce limits. The model never does the arithmetic. What exists today is the foundation: immutable data models that validate each fact, and a command-line tool that pairs revenue with operating income and refuses to guess when a fact is missing or duplicated.',
-      decisions: [
-        {
-          title: 'Reject floating-point money',
-          choice: 'Monetary values must arrive as text, integers or decimals. A float raises an error.',
-          alternative: 'Accept floats and convert them on the way in.',
-          tradeoff:
-            'Callers have to parse numbers more carefully. In return, a value that has already lost precision can’t slip into a report.',
-        },
-        {
-          title: 'Treat all incoming data as untrusted',
-          choice:
-            'Unknown fields, unsupported metrics and impossible dates are rejected, and records can’t be changed once created.',
-          alternative: 'Ignore unexpected fields and handle problems later.',
-          tradeoff:
-            'Supporting a new metric takes a deliberate code change. That is the point: neither a model nor a data feed can add one.',
-        },
-        {
-          title: 'Write the agent loop before using a framework',
-          choice: 'Build a small, bounded loop directly, then rebuild it in LangGraph and compare the two.',
-          alternative: 'Start with LangGraph.',
-          tradeoff:
-            'It’s slower to a first demo, but I’ll know what a framework is handling before I depend on it. This part is planned.',
-        },
-      ],
-      evidence: [
-        'On December 27, 2026, 14 tests passed. Another 7 are acceptance tests for the margin calculation, marked as expected failures until I write it.',
-        'Strict type checking and linting pass with no issues.',
-        'All tests use invented sample data, labeled as synthetic. No AI model or live SEC data has been connected yet.',
-      ],
-      limitations: [
-        'It can’t answer a research question yet.',
-        'It’s a research aid. It won’t recommend investments or place trades.',
-      ],
-      nextSteps: [
-        'Write the operating margin calculation and record the rounding policy.',
-        'Fetch annual figures from SEC filings through a read-only tool.',
-        'Build the bounded agent loop and test it against scripted model responses.',
-      ],
-    },
-  },
-  {
     slug: 'weather-wizard',
     name: 'Weather Wizard',
     category: 'Interactive weather app',
@@ -83,7 +13,6 @@ export const projects: Project[] = [
       'A mood ring for the weather. A living sun and moon change color, mood and expression with the forecast, anywhere in the world.',
     status: 'available',
     statusLabel: 'Built in 2024, rebuilt in 2026',
-    featured: false,
     confirmedStack: ['React 18', 'JavaScript', 'Node.js', 'WebGL', 'Canvas', 'CSS animation', 'Claude API', 'Open-Meteo API'],
     links: {
       source: 'https://github.com/laura-mahoney/weather-app',
@@ -201,7 +130,6 @@ export const projects: Project[] = [
     summary: 'A gardening chatbot that streams plant-care answers as they’re written.',
     status: 'available',
     statusLabel: 'Built in 2024, updated in 2026',
-    featured: false,
     confirmedStack: ['Python', 'FastAPI', 'WebSockets', 'OpenAI API', 'Jinja2', 'JavaScript'],
     links: {
       source: 'https://github.com/laura-mahoney/daffodil-chatbot',
@@ -305,7 +233,6 @@ export const projects: Project[] = [
     summary: 'A shelter app where volunteers log each dog’s shift: notes, activities, training and playmates. It runs on a PostgreSQL database I designed.',
     status: 'archived',
     statusLabel: 'Built in 2017, updated in 2024',
-    featured: false,
     confirmedStack: ['Python', 'Flask', 'PostgreSQL', 'SQLAlchemy', 'Jinja2', 'jQuery', 'Chart.js', 'D3'],
     links: { source: 'https://github.com/laura-mahoney/The-Barn' },
     screenshots: [
@@ -414,8 +341,78 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    slug: 'meridian',
+    name: 'Meridian AI',
+    category: 'Agentic financial research',
+    summary:
+      'A financial research assistant designed so that every figure in a report traces back to a public filing, and nothing is final until a person approves it.',
+    status: 'in-development',
+    statusLabel: 'In development',
+    confirmedStack: ['Python 3.13', 'Pydantic', 'pytest', 'mypy (strict)', 'Ruff', 'uv'],
+    plannedStack: ['SEC EDGAR data', 'LLM tool calling', 'SQLite', 'LangSmith', 'FastAPI', 'React'],
+    diagram: {
+      kind: 'flow',
+      caption: 'Meridian’s research workflow. Only the solid steps exist in the code today.',
+      steps: [
+        { title: 'Typed evidence', detail: 'Validates each financial fact and its source', state: 'built' },
+        { title: 'Command line', detail: 'Loads facts and pairs them by fiscal year', state: 'built' },
+        { title: 'Calculation', detail: 'Works out operating margin in exact decimals', state: 'planned' },
+        { title: 'Agent loop', detail: 'A model picks tools; code runs and limits them', state: 'planned' },
+        { title: 'Durable runs', detail: 'Retries failures and resumes after a restart', state: 'planned' },
+        { title: 'Human approval', detail: 'A person signs off on the cited draft', state: 'planned' },
+      ],
+    },
+    caseStudy: {
+      problem:
+        'Researching a public company means finding figures in long filings, matching fiscal years and checking the arithmetic. A general AI assistant can write a convincing summary, but one invented number or mismatched year makes it useless. Meridian starts with a single question: how has Microsoft’s operating margin changed over its last three completed fiscal years?',
+      contribution:
+        'I own the product scope, the milestones and the engineering decisions. I use Claude Code as a collaborator for scaffolding, and I’m writing the core logic myself, starting with the margin calculation and its rounding policy. Later that includes fact selection, retries and state transitions.',
+      architecture:
+        'The model will choose which tools to use, and ordinary application code will run them, check the results and enforce limits. The model never does the arithmetic. What exists today is the foundation: immutable data models that validate each fact, and a command-line tool that pairs revenue with operating income and refuses to guess when a fact is missing or duplicated.',
+      decisions: [
+        {
+          title: 'Reject floating-point money',
+          choice: 'Monetary values must arrive as text, integers or decimals. A float raises an error.',
+          alternative: 'Accept floats and convert them on the way in.',
+          tradeoff:
+            'Callers have to parse numbers more carefully. In return, a value that has already lost precision can’t slip into a report.',
+        },
+        {
+          title: 'Treat all incoming data as untrusted',
+          choice:
+            'Unknown fields, unsupported metrics and impossible dates are rejected, and records can’t be changed once created.',
+          alternative: 'Ignore unexpected fields and handle problems later.',
+          tradeoff:
+            'Supporting a new metric takes a deliberate code change. That is the point: neither a model nor a data feed can add one.',
+        },
+        {
+          title: 'Write the agent loop before using a framework',
+          choice: 'Build a small, bounded loop directly, then rebuild it in LangGraph and compare the two.',
+          alternative: 'Start with LangGraph.',
+          tradeoff:
+            'It’s slower to a first demo, but I’ll know what a framework is handling before I depend on it. This part is planned.',
+        },
+      ],
+      evidence: [
+        'On December 27, 2026, 14 tests passed. Another 7 are acceptance tests for the margin calculation, marked as expected failures until I write it.',
+        'Strict type checking and linting pass with no issues.',
+        'All tests use invented sample data, labeled as synthetic. No AI model or live SEC data has been connected yet.',
+      ],
+      limitations: [
+        'It can’t answer a research question yet.',
+        'It’s a research aid. It won’t recommend investments or place trades.',
+      ],
+      nextSteps: [
+        'Write the operating margin calculation and record the rounding policy.',
+        'Fetch annual figures from SEC filings through a read-only tool.',
+        'Build the bounded agent loop and test it against scripted model responses.',
+      ],
+    },
+  },
 ];
 
-export const featuredProject = projects.find((p) => p.featured)!;
-export const otherProjects = projects.filter((p) => !p.featured);
+/** Shown last on the home page, with its diagram of what's built and planned. */
+export const currentProject = projects.find((p) => p.status === 'in-development')!;
+export const finishedProjects = projects.filter((p) => p !== currentProject);
 export const findProject = (slug: string | undefined) => projects.find((p) => p.slug === slug);
