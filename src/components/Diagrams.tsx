@@ -1,4 +1,5 @@
-import type { Diagram, FlowStep, SchemaTable } from '../types/project';
+import type { Diagram, FlowStep } from '../types/project';
+import { Schema } from './Schema';
 
 export function Flow({ steps }: { steps: FlowStep[] }) {
   const mixed = steps.some((s) => s.state === 'planned');
@@ -15,34 +16,10 @@ export function Flow({ steps }: { steps: FlowStep[] }) {
   );
 }
 
-function Schema({ tables }: { tables: SchemaTable[] }) {
-  return (
-    <ul className="schema">
-      {tables.map((table) => (
-        <li key={table.name}>
-          <h3>
-            <code>{table.name}</code>
-          </h3>
-          <p>{table.purpose}</p>
-          {table.references.length > 0 && (
-            <ul className="refs">
-              {table.references.map(([column, target]) => (
-                <li key={column}>
-                  <code>{column}</code> <span aria-label="references">→</span> <code>{target}</code>
-                </li>
-              ))}
-            </ul>
-          )}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export function DiagramFigure({ diagram }: { diagram: Diagram }) {
   return (
     <figure className="diagram">
-      {diagram.kind === 'flow' ? <Flow steps={diagram.steps} /> : <Schema tables={diagram.tables} />}
+      {diagram.kind === 'flow' ? <Flow steps={diagram.steps} /> : <Schema tables={diagram.tables} relations={diagram.relations} />}
       <figcaption>{diagram.caption}</figcaption>
     </figure>
   );

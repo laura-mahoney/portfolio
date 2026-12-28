@@ -134,11 +134,21 @@ dt { font-weight: 500; }
 .flow-step.is-planned em { color: var(--ink-soft); }
 figcaption { margin-top: 1rem; max-width: 46rem; font-size: 0.9375rem; color: var(--ink-soft); }
 
-.schema { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
-.schema > li { padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
-.schema h3 { font-size: 1.0625rem; }
-.schema p { margin-top: 0.2rem; font-size: 0.9375rem; line-height: 1.45; color: var(--ink-soft); }
-.refs { margin-top: 0.75rem; padding-top: 0.65rem; border-top: 1px solid var(--line); font-size: 0.9375rem; color: var(--ink-soft); }
+.schema { overflow-x: auto; padding-bottom: 0.5rem; }
+.schema svg { display: block; width: 100%; min-width: 60rem; font: 400 12.5px var(--mono); fill: var(--ink-soft); }
+.schema-box { fill: var(--panel); stroke: var(--line-strong); }
+.schema-rule { stroke: var(--line); }
+.schema-name { fill: var(--ink); font-size: 12px; font-weight: 600; }
+.schema-key { fill: var(--accent); font-size: 11px; }
+.schema-line { fill: none; stroke: var(--ink-soft); stroke-width: 1.25; }
+.schema-line circle { fill: var(--bg); }
+.schema-legend { fill: var(--ink-soft); stroke: none; font: 400 13px var(--sans); }
+
+.user-flow { display: grid; gap: 2.5rem 1.75rem; margin-bottom: 3.5rem; }
+.user-flow img { width: 100%; margin-bottom: 1.25rem; border-radius: 14px; }
+.user-flow p { margin-top: 0.35rem; font-size: 1rem; line-height: 1.5; color: var(--ink-soft); }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Case studies */
 .back { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 1.5rem; color: var(--ink-soft); text-decoration: none; }
@@ -176,12 +186,15 @@ figcaption { margin-top: 1rem; max-width: 46rem; font-size: 0.9375rem; color: va
 .contact-links a { display: inline-block; overflow-wrap: anywhere; padding-block: 0.6rem; }
 .copyright { margin-top: 2.5rem; font-size: 0.9375rem; color: var(--ink-soft); }
 
+@media (max-width: 619px) { .user-flow img { max-width: 17rem; } }
 @media (min-width: 620px) {
+  .user-flow { grid-template-columns: 1fr 1fr; }
   .decision dl { grid-template-columns: 6.5rem 1fr; }
   .skills { grid-template-columns: 1fr 1fr; }
   .diagram .flow { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 820px) {
+  .user-flow { grid-template-columns: repeat(4, 1fr); }
   .hero-facts { grid-template-columns: repeat(3, 1fr); }
   .card { grid-template-columns: 1fr 1.35fr; align-items: center; }
   .card-media { align-self: end; padding: 3.25rem 3.25rem 0 0; }

@@ -7,14 +7,26 @@ export type FlowStep = { title: string; detail: string; state: BuildState };
 
 export type SchemaTable = {
   name: string;
-  purpose: string;
-  /** Foreign keys, written as [column, referenced table]. */
-  references: [column: string, table: string][];
+  /** Where the diagram draws it: a column from 0 to 4, and a distance from the top. */
+  at: [column: number, y: number];
+  columns: [name: string, key?: 'PK' | 'FK' | 'PK FK'][];
+};
+
+/** One foreign key, from the table that holds it to the table it points at. */
+export type SchemaRelation = {
+  from: [table: string, column: string];
+  to: [table: string, column: string];
+  /** The way the line leaves the `from` table. `around` goes right, then up. */
+  route: 'left' | 'right' | 'up' | 'down' | 'around';
+  /** The key is unique, so the other table has at most one matching row. */
+  unique?: boolean;
+  /** The key can be empty. */
+  optional?: boolean;
 };
 
 export type Diagram =
   | { kind: 'flow'; caption: string; steps: FlowStep[] }
-  | { kind: 'schema'; caption: string; tables: SchemaTable[] };
+  | { kind: 'schema'; caption: string; tables: SchemaTable[]; relations: SchemaRelation[] };
 
 export type Screenshot = {
   src: string;
@@ -24,6 +36,9 @@ export type Screenshot = {
   alt: string;
   caption: string;
 };
+
+/** One thing a person does, with the screen they see. */
+export type UserFlowStep = { title: string; detail: string; src: string; width: number; height: number; alt: string };
 
 export type Decision = { title: string; choice: string; alternative: string; tradeoff: string };
 
@@ -44,6 +59,8 @@ export type Project = {
   links?: { source?: string; liveDemo?: string; recording?: string };
   /** Real product screenshots only. */
   screenshots?: Screenshot[];
+  /** What someone does in the app from start to finish. The diagram covers how the code works. */
+  userFlow?: { intro: string; steps: UserFlowStep[] };
   diagram: Diagram;
   caseStudy: {
     problem: string;

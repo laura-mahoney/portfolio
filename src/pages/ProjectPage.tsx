@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
 import { DiagramFigure } from '../components/Diagrams';
 import { ScreenshotFigure } from '../components/ProjectMedia';
+import { UserFlow } from '../components/UserFlow';
 import { findProject, projects } from '../content/projects';
 import { site } from '../content/site';
 import { NotFound } from './NotFound';
@@ -95,6 +96,14 @@ export function ProjectPage() {
       <Section title="The problem">
         <p>{study.problem}</p>
       </Section>
+      {project.userFlow && (
+        <>
+          <Section title="How someone uses it">
+            <p>{project.userFlow.intro}</p>
+          </Section>
+          <UserFlow steps={project.userFlow.steps} />
+        </>
+      )}
       <Section title="My part">
         <p>{study.contribution}</p>
       </Section>
