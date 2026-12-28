@@ -104,9 +104,6 @@ main:focus { outline: none; }
 .card:hover .card-more { border-bottom-width: 2px; padding-bottom: calc(0.15rem - 1px); }
 .card-media { position: relative; padding: 0 clamp(1.5rem, 4vw, 3.25rem); }
 .card-media img { width: 100%; border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px rgb(0 0 0 / 8%), 0 1rem 2.5rem rgb(0 0 0 / 16%); transition: transform 300ms ease; }
-.card-media.has-crops { padding-bottom: clamp(3.25rem, 8vw, 6rem); }
-.has-crops img { border-radius: 10px; }
-.has-crops img + img { position: absolute; right: clamp(0.5rem, 1.2vw, 1rem); bottom: clamp(1.25rem, 3vw, 2.25rem); width: 29%; border-radius: 12px; }
 .card:hover .card-media > img { transform: translateY(-4px); }
 
 .about { display: grid; gap: 1.75rem 2.5rem; margin-top: var(--space-section); }
@@ -189,7 +186,6 @@ figcaption { margin-top: 1rem; max-width: 46rem; font-size: 0.9375rem; color: va
   .hero-facts { grid-template-columns: repeat(3, 1fr); }
   .card { grid-template-columns: 1fr 1.35fr; align-items: center; }
   .card-media { align-self: end; padding: 3.25rem 3.25rem 0 0; }
-  .card-media.has-crops { padding-right: 4.25rem; }
   .card-media:has(.flow) { align-self: center; }
   .card-media .flow { padding-bottom: 3.25rem; }
   .about { grid-template-columns: 1fr 2.1fr; }

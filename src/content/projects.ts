@@ -81,18 +81,21 @@ export const projects: Project[] = [
     category: 'Interactive weather app',
     summary:
       'A mood ring for the weather. A living sun and moon change color, mood and expression with the forecast, anywhere in the world.',
-    status: 'in-development',
+    status: 'available',
     statusLabel: 'Built in 2024, rebuilt in 2026',
     featured: false,
-    confirmedStack: ['React 18', 'JavaScript', 'Node.js', 'WebGL', 'Canvas', 'CSS animation', 'OpenWeather API'],
-    links: { source: 'https://github.com/laura-mahoney/weather-app' },
+    confirmedStack: ['React 18', 'JavaScript', 'Node.js', 'WebGL', 'Canvas', 'CSS animation', 'Claude API', 'Open-Meteo API'],
+    links: {
+      source: 'https://github.com/laura-mahoney/weather-app',
+      liveDemo: 'https://weatherwizard-msi5.onrender.com',
+    },
     screenshots: [
       {
         src: '/images/projects/weather-wizard-sydney.jpg',
         srcSmall: '/images/projects/weather-wizard-sydney-800.jpg',
         width: 1280,
         height: 800,
-        alt: 'Weather Wizard showing Sydney, Australia: a sun shaped like a mood ring, swirling pink, gold and green in a silver setting, wears sunglasses and reads 86 degrees, clear sky. A slider below previews the next 12 hours.',
+        alt: 'Weather Wizard showing Sydney, Australia: a smiling sun shaped like a mood ring, swirling gold and orange in a silver setting, reads 77 degrees, clear sky. Frosted cards hold the search, a question box for the Wizard and a slider for the next 12 hours.',
         caption: 'Live weather for Sydney, Australia, in December 2026.',
       },
       {
@@ -100,8 +103,8 @@ export const projects: Project[] = [
         srcSmall: '/images/projects/weather-wizard-fairbanks-800.jpg',
         width: 1280,
         height: 800,
-        alt: 'The same page for Fairbanks, Alaska, at night: the mood ring moon has turned violet and pink, its cheeks are blue, and it reads minus 15 degrees.',
-        caption: 'Live weather for Fairbanks, Alaska, minutes earlier. At 15 below zero, the stone turns violet and the moon’s cheeks turn blue.',
+        alt: 'The same page for Fairbanks, Alaska, at night: the mood ring moon swirls blue and violet under the stars, shivers, and reads minus 9 degrees.',
+        caption: 'Live weather for Fairbanks, Alaska, moments later. It’s night and 9 below zero, so the stone turns blue and violet and the moon shivers.',
       },
       {
         src: '/images/projects/weather-wizard-2024.jpg',
@@ -117,18 +120,18 @@ export const projects: Project[] = [
       caption: 'One lookup, from a city name to a living sky.',
       steps: [
         { title: 'Place search', detail: 'Takes a city, a ZIP code or your location', state: 'built' },
-        { title: 'Node server', detail: 'Calls OpenWeather and keeps the key private', state: 'built' },
+        { title: 'Open-Meteo', detail: 'Sends the forecast straight to the browser', state: 'built' },
         { title: 'Forecast', detail: 'Sorts weather codes into eight kinds of weather', state: 'built' },
         { title: 'Scene', detail: 'Sets the sky, stone and expression to match', state: 'built' },
       ],
     },
     caseStudy: {
       problem:
-        'Most weather apps give you numbers, and few people feel anything about a forecast. My first version was worse: it asked for a latitude and longitude, which nobody knows. For the rebuild, I wanted the weather to feel like a mood ring from the 90s: something that changes color with the temperature, so you sense the answer before you read a single number.',
+        'Most weather apps give you numbers, and few people feel anything about a forecast. My first version was worse: it asked for a latitude and longitude, which nobody knows. For the rebuild, I wanted the weather to feel like a mood ring from the 90s: something that changes color with the sky, so you sense the answer before you read a single number.',
       contribution:
-        'I led the concept, design direction and product decisions, and built the new version with Claude Code. The 2024 original was my own small React project. The weather data comes from OpenWeather.',
+        'I led the concept, design direction and product decisions, and built the new version with Claude Code. The 2024 original was my own small React project. The weather comes from Open-Meteo, and the Wizard’s answers come from Claude.',
       architecture:
-        'The page asks a small Node server for places and forecasts, and the server talks to OpenWeather. Each forecast reading becomes one of eight kinds of weather, by day or night. That one value sets the sky, clouds, rain and lightning, while the temperature sets the mood ring’s color and both shape the Wizard’s expression. A small WebGL shader draws the swirling stone, a canvas draws the rain, snow, stars and lightning, and the rest is CSS.',
+        'The page gets places and hourly forecasts straight from Open-Meteo. Each reading becomes one of eight kinds of weather, by day or night, and that sets the sky, the stone’s colors, the rain and the lightning. The temperature nudges the stone warmer or cooler and helps choose the Wizard’s expression. A small WebGL shader draws the swirling stone, a canvas draws the rain, snow, stars and lightning, and the rest is CSS. When you ask the Wizard a question, a small Node server checks the forecast and sends both to Claude, so the AI key never reaches the browser.',
       decisions: [
         {
           title: 'Let one character carry the forecast',
@@ -139,51 +142,54 @@ export const projects: Project[] = [
         },
         {
           title: 'Make the sun and moon a mood ring',
-          choice: 'The stone and its glow follow the temperature, from violet when it’s freezing through green to red when it’s hot. The stone also warms where you touch it. The sky, clouds and rain show the weather.',
-          alternative: 'Use one color theme for each kind of weather.',
+          choice:
+            'The stone and its glow follow the sky: gold and orange on a clear day, blue and violet at night, darker in a storm. The stone also warms where you touch it.',
+          alternative: 'Color it by temperature alone, as an earlier version of the rebuild did.',
           tradeoff:
-            'A cold sunny day and a hot one look different, but like a real mood ring, you have to learn what the colors mean. The temperature is always written out too.',
+            'The colors now make sense at a glance, but temperature is subtler. A mild clear day and a hot one look alike, so the number is always written out.',
         },
         {
           title: 'Search by place first',
-          choice: 'Ask for a city or ZIP code, and keep coordinates one small link away.',
+          choice: 'Suggest cities and ZIP codes as you type, and keep coordinates one small link away.',
           alternative: 'Keep the original latitude and longitude boxes.',
           tradeoff:
-            'Names are easier but ambiguous. The search tries US states first, because the weather service reads “Berkeley, CA” as Canada, and asks which place you meant when several match.',
+            'Names are easier but ambiguous. Each suggestion shows its state and country, and typing “Portland, OR” narrows the list.',
         },
         {
-          title: 'Put a server between the page and the data',
-          choice: 'Send every request through a small Node server that holds the keys.',
-          alternative: 'Call the weather service from the browser, as the first version did.',
-          tradeoff: 'Keys stay out of the browser, but the app now needs a host that can run Node.',
+          title: 'Get weather in the browser, and keep the AI key on a server',
+          choice: 'Ask Open-Meteo directly, which needs no key, and send only the Wizard’s questions and map lookups through Node.',
+          alternative: 'Send everything through the server, as the rebuild first did.',
+          tradeoff:
+            'Open-Meteo’s free limit counts by internet address, and apps on the same host can share one, so asking from each visitor’s browser is safer. In return, the server can’t trust the forecast it receives, so it checks every reading.',
         },
       ],
       excerpt: {
-        file: 'src/hooks/useWeather.jsx',
-        code: `const getWeather = useCallback(async (place) => {
-  const request = ++latestRequest.current;
-  try {
-    const data = await api('weather', {
-      params: { lat: place.latitude, lon: place.longitude },
-    });
-    if (request !== latestRequest.current) return;`,
-        note: 'Each lookup gets a number, and only the latest one may update the page. A slow answer for an earlier city can’t replace a newer one.',
+        file: 'server/api.js',
+        code: `readings: readings.map(([time, temp, feelsLike, code, wind, rainChance]) => ({
+  time,
+  temp,
+  feelsLike,
+  description: WEATHER[code]?.[1] ?? 'cloudy',
+  wind,
+  rainChance,
+})),`,
+        note: 'The forecast comes from the visitor’s browser, so the server accepts only numbers in a sensible range and writes the descriptions itself. That way, nobody can hide instructions for the model in the readings.',
       },
       evidence: [
-        'In December 2026 I looked up Portland, Rio de Janeiro, Fairbanks and Sydney with live data, previewed later hours with the keyboard, and switched between Fahrenheit and Celsius.',
-        'The server returned no matches for a made-up city, and rejected a latitude of 120 with a clear message.',
-        'The production build succeeds, passes linting, and contains neither the weather key nor the preview tools.',
+        'In December 2026 I looked up Sydney and Fairbanks on the live site, previewed later hours with the keyboard, and switched to Celsius.',
+        'The live server rejected a latitude of 120, and a forecast with text where a number belongs, each with a clear message.',
+        'The production build succeeds, passes linting, and contains neither the AI key nor the preview tools.',
       ],
       limitations: [
-        'It isn’t online yet.',
-        'Ask the Wizard, which answers questions about your plans, shows labeled sample answers until its AI key is connected.',
         'There are no automated tests, and I haven’t yet watched people use it or tested it with a screen reader.',
+        'I haven’t measured how good the Wizard’s advice is.',
+        'The Wizard answers up to 10 questions an hour for each visitor and 200 a day in total. The counts reset when the server restarts.',
         'Saved places stay in one browser.',
       ],
       nextSteps: [
-        'Connect Ask the Wizard, set usage limits and put the app online.',
         'Watch five people use it, then fix the first thing that trips them up.',
         'Add tests for the place search and forecast.',
+        'Check the Wizard’s advice against a set of sample forecasts and questions.',
         'Suggest the best time to go for a run or a walk.',
       ],
     },
@@ -196,41 +202,35 @@ export const projects: Project[] = [
     status: 'available',
     statusLabel: 'Built in 2024, updated in 2026',
     featured: false,
-    confirmedStack: ['Python', 'FastAPI', 'WebSockets', 'OpenAI API', 'Jinja2', 'Bootstrap'],
+    confirmedStack: ['Python', 'FastAPI', 'WebSockets', 'OpenAI API', 'Jinja2', 'JavaScript'],
     links: {
       source: 'https://github.com/laura-mahoney/daffodil-chatbot',
-      liveDemo: 'https://daffodil-chatbot-1.onrender.com',
+      liveDemo: 'https://daffodil-chatbot.onrender.com',
     },
     screenshots: [
+      {
+        src: '/images/projects/daffodil-welcome.jpg',
+        srcSmall: '/images/projects/daffodil-welcome-800.jpg',
+        width: 1280,
+        height: 800,
+        alt: 'Daffodil’s welcome page, in soft greens with a drawing of pink flowers. It asks “What are you growing?” above four starter questions and a text box.',
+        caption: 'The redesigned app, live in December 2026. Starter questions and tips help people ask something Daffodil can answer well.',
+      },
+      {
+        src: '/images/projects/daffodil-images.jpg',
+        srcSmall: '/images/projects/daffodil-images-800.jpg',
+        width: 1280,
+        height: 800,
+        alt: 'Daffodil’s image page, titled “Picture your garden”, with four ideas to start from and a box to describe an image.',
+        caption: 'The separate image page, which generates a picture from a text prompt.',
+      },
       {
         src: '/images/projects/daffodil-chat.jpg',
         srcSmall: '/images/projects/daffodil-chat-800.jpg',
         width: 1600,
         height: 810,
-        alt: 'Daffodil’s chat page. Someone asks how to take care of roses and gets a long answer covering planting, watering, feeding and pruning.',
-        caption: 'The first version, in May 2024. Look closely at the reply and you can see split words such as “R oses”, a bug I’ve since fixed.',
-      },
-      {
-        src: '/images/projects/daffodil-image.jpg',
-        srcSmall: '/images/projects/daffodil-image-800.jpg',
-        width: 1600,
-        height: 813,
-        alt: 'Daffodil’s image page showing a generated picture of a pink flower.',
-        caption: 'The separate image page in May 2024, which generates a picture from a text prompt.',
-      },
-    ],
-    cardCrops: [
-      {
-        src: '/images/projects/daffodil-card-chat.jpg',
-        width: 860,
-        height: 364,
-        alt: 'Daffodil’s chat page. Someone says hello, then asks how to take care of roses.',
-      },
-      {
-        src: '/images/projects/daffodil-card-flower.jpg',
-        width: 281,
-        height: 281,
-        alt: 'A pink flower generated by Daffodil.',
+        alt: 'The first Daffodil chat page. Someone asks how to take care of roses and gets one long block of text covering planting, watering, feeding and pruning.',
+        caption: 'Where it started, in May 2024. Look closely at the reply and you can see split words such as “R oses”, a bug I’ve since fixed.',
       },
     ],
     diagram: {
@@ -256,7 +256,7 @@ export const projects: Project[] = [
           choice: 'Send text to the browser as the model produces it.',
           alternative: 'Submit a form and wait for the whole answer, as an earlier version did.',
           tradeoff:
-            'Streaming feels faster, but the browser has to reassemble the text. My first version trimmed each piece and guessed where spaces belonged, which split words, as in the screenshot. Now each piece is added unchanged.',
+            'Streaming feels faster, but the browser has to reassemble the text. My first version trimmed each piece and guessed where spaces belonged, which split words, as in the 2024 screenshot. Now each piece is added unchanged.',
         },
         {
           title: 'Give each visitor a private conversation',
@@ -284,7 +284,7 @@ export const projects: Project[] = [
       evidence: [
         'The app is live, and anyone can try it.',
         'Automated tests cover private conversations, exact spacing, error messages and usage limits, using a stand-in for OpenAI.',
-        'The screenshots show the first version, from May 2024.',
+        'The first two screenshots show the live app in December 2026.',
       ],
       limitations: [
         'Conversations aren’t saved, so reloading the page starts a new one.',
