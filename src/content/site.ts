@@ -14,7 +14,7 @@ export const site = {
     'Laura Mahoney is a senior software engineer building full-stack products and applied AI systems.',
   statement: 'I build thoughtful, reliable software, from full-stack products to applied AI systems.',
   intro:
-    'I’m a senior software engineer and Berkeley graduate with experience across fintech, proptech and public-interest technology. At Change.org I led an AI-assisted petition editor from product requirements to production, compared prompts in LangSmith and ran A/B tests.',
+    'I’m a senior software engineer and Berkeley graduate with experience across fintech, proptech and public-interest technology. At Change.org I was the technical lead for AI-assisted editing of petition drafts, from product requirements to production. I also compared prompts in LangSmith and ran A/B tests.',
   facts: [
     { label: 'Most recently', value: 'Senior Software Engineer at Change.org' },
     { label: 'Before that', value: 'HomeLight and LendStreet' },
@@ -41,9 +41,9 @@ const experience: Job[] = [
     dates: 'September 2024 to December 2026',
     highlights: [
       {
-        title: 'AI-assisted petition editor',
+        title: 'AI-assisted editing of petition drafts',
         detail:
-          'Led it from start to finish: wrote the product requirements and technical design, built prototypes for two rounds of user research and a pilot, and built the ideas we chose for production.',
+          'Technical lead from start to finish: wrote the product requirements and technical design, built prototypes for two rounds of user research and a pilot, and built the ideas we chose for production.',
       },
       {
         title: 'Start a Recommended Petition',
@@ -73,7 +73,7 @@ const experience: Job[] = [
       },
       {
         title: 'Move Safe certification',
-        detail: 'Delivered the certification, which added 20,000 agent sign-ups in two months.',
+        detail: 'Delivered the certification, contributing to 20,000 agent sign-ups in two months.',
       },
       {
         title: 'Third-party API integrations',
@@ -120,7 +120,7 @@ const skills: Skill[] = [
 ];
 
 export const about = {
-  lead: 'I’ve spent about nine years shipping software people use. Most recently I led engineering on AI features at Change.org that help people write petitions.',
+  lead: 'I’ve spent about nine years shipping software people use. Most recently I was the technical lead for AI-assisted editing at Change.org, which helps people write petitions.',
   approach:
     'I care about the product as much as the code: what someone is trying to do, what happens when a step fails, and whether the result can be trusted.',
   skills,
