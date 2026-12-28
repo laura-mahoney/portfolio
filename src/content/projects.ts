@@ -166,7 +166,7 @@ export const projects: Project[] = [
     slug: 'daffodil',
     name: 'Daffodil',
     category: 'AI-assisted gardening',
-    summary: 'A gardening chatbot that streams plant-care answers as they’re written.',
+    summary: 'A gardening chatbot I built for my mom. It streams plant-care answers as they’re written.',
     status: 'available',
     statusLabel: 'Built in 2024, updated in 2026',
     confirmedStack: ['Python', 'FastAPI', 'WebSockets', 'Jinja2', 'JavaScript', 'OpenAI API'],
@@ -219,7 +219,7 @@ export const projects: Project[] = [
     },
     caseStudy: {
       problem:
-        'Plant-care questions tend to come with follow-ups. Daffodil gives them a chat of their own, with a model instructed to stick to plants, herbs and flowers and to give clear steps.',
+        'My mom is an avid gardener, and I built Daffodil for her. Plant-care questions tend to come with follow-ups. Daffodil gives them a chat of their own, with a model instructed to stick to plants, herbs and flowers and to give clear steps.',
       contribution:
         'I built the application: the FastAPI routes, the WebSocket streaming, the prompt, the chat and image pages, and the deployment setup. The language and image models, GPT-6 Luna and GPT Image 2.6 Flare, are OpenAI’s.',
       architecture:
@@ -276,7 +276,8 @@ export const projects: Project[] = [
     slug: 'pupdates-at-the-barn',
     name: 'Pupdates at The Barn',
     category: 'Animal shelter operations',
-    summary: 'A shift log for shelter dogs. Volunteers record how each dog did, and the next crew sees its notes, skills and friends.',
+    summary:
+      'A shift log for shelter dogs, inspired by volunteering at a dog rescue. Each crew records how the dogs did, so the next one can pick up where they left off.',
     status: 'available',
     statusLabel: 'Built in 2017, rebuilt in 2026',
     confirmedStack: ['Python', 'Flask', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'JavaScript', 'D3', 'pytest'],
@@ -443,7 +444,7 @@ export const projects: Project[] = [
     },
     caseStudy: {
       problem:
-        'Shelter volunteers work in shifts, so whoever arrives next needs to know how each dog is doing: what it practiced, who it played with and anything to watch for. Pupdates keeps those notes in one place, organized by shift and by dog.',
+        'I volunteered at BADRAP, a dog rescue in Oakland, and wanted to build a better way to keep track of the dogs. Volunteers work in shifts, so whoever arrives next needs to know how each dog is doing: what it practiced, who it played with and anything to watch for. Pupdates keeps those notes in one place, organized by shift and by dog.',
       contribution:
         'I built the original by myself in 2017: the data model, the Flask server, the pages and the charts. In 2026 I came back to it with Claude Code to redesign it, rebuild the data model, and add migrations and tests.',
       architecture:
