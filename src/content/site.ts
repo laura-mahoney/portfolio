@@ -37,7 +37,8 @@ export const about = {
   skills: [
     { area: 'Product engineering', items: 'React, TypeScript, Ruby on Rails, GraphQL' },
     { area: 'Applied AI', items: 'LLM integration in production, prompt evaluation with LangSmith' },
-    { area: 'Going deeper', items: 'Python, agent architecture, evaluation, durable workflows' },
+    { area: 'Backend and data (my own projects)', items: 'Python, Flask, FastAPI, PostgreSQL, SQLAlchemy' },
+    { area: 'Going deeper', items: 'Agent architecture, evaluation, durable workflows' },
   ],
   personal:
     'Outside of work, I love cooking, running, the beach, a good mat workout, and exploring New York with my dog, Percy, who is by my side for most adventures. I also enjoy working on my own personal projects.',
