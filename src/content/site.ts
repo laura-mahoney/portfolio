@@ -102,7 +102,7 @@ const education: Entry[] = [
 
 const skills: Skill[] = [
   { icon: 'window', area: 'Product engineering', items: 'React, TypeScript, Ruby on Rails, GraphQL' },
-  { icon: 'sparkle', area: 'Applied AI', items: 'LLM integration in production, prompt evaluation with LangSmith' },
+  { icon: 'sparkle', area: 'Applied AI', items: 'LLM integration in production, prompt evaluation with LangSmith, Anthropic and OpenAI APIs' },
   {
     icon: 'database',
     area: 'Backend and data',

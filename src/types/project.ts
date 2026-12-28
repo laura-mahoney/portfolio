@@ -38,6 +38,8 @@ export type Project = {
   status: ProjectStatus;
   statusLabel: string;
   confirmedStack: string[];
+  /** AI models the code calls today, by their public names. */
+  ai?: { api: string; models: { name: string; use: string }[] };
   plannedStack?: string[];
   links?: { source?: string; liveDemo?: string; recording?: string };
   /** Real product screenshots only. */

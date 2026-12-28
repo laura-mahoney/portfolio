@@ -53,6 +53,16 @@ export function ProjectPage() {
             <dt>Built with</dt>
             <dd>{project.confirmedStack.join(', ')}</dd>
           </div>
+          {project.ai && (
+            <div>
+              <dt>AI models</dt>
+              {project.ai.models.map((model) => (
+                <dd key={model.name}>
+                  {model.name}, for {model.use}
+                </dd>
+              ))}
+            </div>
+          )}
           {project.plannedStack && (
             <div>
               <dt>Planned, not built yet</dt>

@@ -13,7 +13,8 @@ export const projects: Project[] = [
       'A mood ring for the weather. A living sun and moon change color, mood and expression with the forecast, anywhere in the world.',
     status: 'available',
     statusLabel: 'Built in 2024, rebuilt in 2026',
-    confirmedStack: ['React 18', 'JavaScript', 'Node.js', 'WebGL', 'Canvas', 'CSS animation', 'Claude API', 'Open-Meteo API'],
+    confirmedStack: ['React 18', 'JavaScript', 'Node.js', 'WebGL', 'Canvas', 'CSS animation', 'Anthropic API', 'Open-Meteo API'],
+    ai: { api: 'Anthropic API', models: [{ name: 'Claude Haiku 5.5', use: 'the Wizard’s advice' }] },
     links: {
       source: 'https://github.com/laura-mahoney/weather-app',
       liveDemo: 'https://weatherwizard-msi5.onrender.com',
@@ -58,9 +59,9 @@ export const projects: Project[] = [
       problem:
         'Most weather apps give you numbers, and few people feel anything about a forecast. My first version was worse: it asked for a latitude and longitude, which nobody knows. For the rebuild, I wanted the weather to feel like a mood ring from the 90s: something that changes color with the sky, so you sense the answer before you read a single number.',
       contribution:
-        'I led the concept, design direction and product decisions, and built the new version with Claude Code. The 2024 original was my own small React project. The weather comes from Open-Meteo, and the Wizard’s answers come from Claude.',
+        'I led the concept, design direction and product decisions, and built the new version with Claude Code. The 2024 original was my own small React project. The weather comes from Open-Meteo, and the Wizard’s answers come from Claude Haiku 5.5.',
       architecture:
-        'The page gets places and hourly forecasts straight from Open-Meteo. Each reading becomes one of eight kinds of weather, by day or night, and that sets the sky, the stone’s colors, the rain and the lightning. The temperature nudges the stone warmer or cooler and helps choose the Wizard’s expression. A small WebGL shader draws the swirling stone, a canvas draws the rain, snow, stars and lightning, and the rest is CSS. When you ask the Wizard a question, a small Node server checks the forecast and sends both to Claude, so the AI key never reaches the browser.',
+        'The page gets places and hourly forecasts straight from Open-Meteo. Each reading becomes one of eight kinds of weather, by day or night, and that sets the sky, the stone’s colors, the rain and the lightning. The temperature nudges the stone warmer or cooler and helps choose the Wizard’s expression. A small WebGL shader draws the swirling stone, a canvas draws the rain, snow, stars and lightning, and the rest is CSS. When you ask the Wizard a question, a small Node server checks the forecast and sends both to Claude Haiku 5.5 through the Anthropic API, so the AI key never reaches the browser.',
       decisions: [
         {
           title: 'Let one character carry the forecast',
@@ -130,7 +131,14 @@ export const projects: Project[] = [
     summary: 'A gardening chatbot that streams plant-care answers as they’re written.',
     status: 'available',
     statusLabel: 'Built in 2024, updated in 2026',
-    confirmedStack: ['Python', 'FastAPI', 'WebSockets', 'OpenAI API', 'Jinja2', 'JavaScript'],
+    confirmedStack: ['Python', 'FastAPI', 'WebSockets', 'Jinja2', 'JavaScript', 'OpenAI API'],
+    ai: {
+      api: 'OpenAI API',
+      models: [
+        { name: 'GPT-6 Luna', use: 'chat' },
+        { name: 'GPT Image 2.6 Flare', use: 'pictures' },
+      ],
+    },
     links: {
       source: 'https://github.com/laura-mahoney/daffodil-chatbot',
       liveDemo: 'https://daffodil-chatbot.onrender.com',
@@ -175,9 +183,9 @@ export const projects: Project[] = [
       problem:
         'Plant-care questions tend to come with follow-ups. Daffodil gives them a chat of their own, with a model instructed to stick to plants, herbs and flowers and to give clear steps.',
       contribution:
-        'I built the application: the FastAPI routes, the WebSocket streaming, the prompt, the chat and image pages, and the deployment setup. The language and image models are OpenAI’s.',
+        'I built the application: the FastAPI routes, the WebSocket streaming, the prompt, the chat and image pages, and the deployment setup. The language and image models, GPT-6 Luna and GPT Image 2.6 Flare, are OpenAI’s.',
       architecture:
-        'FastAPI serves the page from a Jinja2 template. The browser opens a WebSocket, and the server passes the conversation to OpenAI and forwards each piece of the reply as it arrives. A separate page takes a text prompt and returns a generated image.',
+        'FastAPI serves the page from a Jinja2 template. The browser opens a WebSocket, and the server passes the conversation to GPT-6 Luna through the OpenAI API and forwards each piece of the reply as it arrives. A separate page sends a text prompt to GPT Image 2.6 Flare and shows the picture it returns.',
       decisions: [
         {
           title: 'Stream replies over a WebSocket',

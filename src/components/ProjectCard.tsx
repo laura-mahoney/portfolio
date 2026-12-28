@@ -15,6 +15,12 @@ export function ProjectCard({ project }: { project: Project }) {
         <p className="card-meta">
           {project.confirmedStack.slice(0, 4).join(', ')}
           <br />
+          {project.ai && (
+            <>
+              {project.ai.models.map((model) => model.name).join(', ')} ({project.ai.api})
+              <br />
+            </>
+          )}
           {project.statusLabel}
         </p>
         <div className="card-actions">
