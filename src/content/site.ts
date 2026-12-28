@@ -1,4 +1,4 @@
-/** Site-wide copy and contact links. DRAFT until Laura approves the wording. */
+/** Site-wide copy and contact links. */
 export const site = {
   name: 'Laura Mahoney',
   title: 'Senior Software Engineer, Applied AI & Product Engineering',
