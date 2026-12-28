@@ -3,6 +3,12 @@ import type { IconName } from '../components/Icon';
 /** Site-wide copy and contact links. */
 export const site = {
   name: 'Laura Mahoney',
+  url: 'https://lauramahoney.onrender.com',
+  /** Shown when someone shares a link to the site. 1200 by 630. */
+  shareImage: {
+    src: '/images/share.jpg',
+    alt: 'Laura Mahoney, Senior Software Engineer, Applied AI and full-stack products, beside the sleepy purple moon from Weather Wizard.',
+  },
   title: 'Senior Software Engineer, Applied AI & Product Engineering',
   description:
     'Laura Mahoney is a senior software engineer building full-stack products and applied AI systems.',

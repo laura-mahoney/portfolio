@@ -4,6 +4,7 @@ import { App } from './App';
 import { projects } from './content/projects';
 
 export { pageMeta } from './content/meta';
+export { site } from './content/site';
 
 export const routes = ['/', ...projects.map((p) => `/projects/${p.slug}`)];
 

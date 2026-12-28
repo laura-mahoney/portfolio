@@ -19,6 +19,8 @@ for (const [file, doc] of docs) {
   const fail = (message) => problems.push(`${file}: ${message}`);
   if (doc.querySelectorAll('h1').length !== 1) fail('needs exactly one h1');
   if (!doc.title) fail('has no title');
+  const shareImage = doc.querySelector('meta[property="og:image"]')?.content;
+  if (!shareImage || !existsSync(path.join('dist', new URL(shareImage).pathname))) fail('missing share image');
   let level = 0;
   for (const h of doc.querySelectorAll('h1,h2,h3,h4')) {
     const next = Number(h.tagName[1]);
