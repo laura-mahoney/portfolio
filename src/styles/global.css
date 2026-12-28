@@ -76,7 +76,7 @@ main:focus { outline: none; }
 .hero-facts { display: grid; gap: 1.25rem 2.5rem; margin-top: clamp(3rem, 5.5vw, 4.5rem); padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .hero-facts dt { font-size: 0.9375rem; font-weight: 400; color: var(--ink-soft); }
 
-.current { margin-top: clamp(2.5rem, 5vw, 4rem); padding: clamp(1.5rem, 4vw, 3.25rem); border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.current { --line: #323d4f; --line-strong: #56647a; --ink-soft: #b3bac6; margin-top: clamp(2.5rem, 5vw, 4rem); padding: clamp(1.5rem, 4vw, 3.25rem); border: 1px solid var(--line); border-radius: 14px; background: #1e2633; }
 .current-head { display: grid; gap: 1.25rem 2.5rem; }
 .current-summary { font-size: 1.25rem; line-height: 1.5; }
 .current-head .card-meta { font-size: 1rem; }
