@@ -23,8 +23,6 @@ export type Screenshot = {
   height: number;
   alt: string;
   caption: string;
-  /** Use this one on the project card. Defaults to the first. */
-  onCard?: boolean;
 };
 
 export type Decision = { title: string; choice: string; alternative: string; tradeoff: string };
@@ -46,6 +44,8 @@ export type Project = {
   /** Real product screenshots only. */
   screenshots?: Screenshot[];
   diagram: Diagram;
+  /** Close-up crops of the real screenshots for the project card. Defaults to the first screenshot. */
+  cardCrops?: { src: string; width: number; height: number; alt: string }[];
   /** Shorter diagram for the project card, when there is no screenshot. */
   cardSteps?: FlowStep[];
   caseStudy: {

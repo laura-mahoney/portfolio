@@ -7,6 +7,11 @@ export const site = {
   statement: 'I build thoughtful, reliable software, from full-stack products to applied AI systems.',
   intro:
     'I’m a senior software engineer and Berkeley graduate with experience across fintech, proptech and public-interest technology.',
+  facts: [
+    { label: 'Most recently', value: 'Senior Software Engineer at Change.org' },
+    { label: 'Before that', value: 'HomeLight and LendStreet' },
+    { label: 'Building now', value: 'Meridian AI, a financial research assistant' },
+  ],
   email: 'lauracamillemahoney@gmail.com',
   github: 'https://github.com/laura-mahoney',
   linkedin: 'https://www.linkedin.com/in/laura-mahoney/',

@@ -21,6 +21,14 @@ export function Home() {
             LinkedIn
           </a>
         </div>
+        <dl className="hero-facts">
+          {site.facts.map((fact) => (
+            <div key={fact.label}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section id="work" className="wrap" aria-label="Work">

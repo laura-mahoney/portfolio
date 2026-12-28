@@ -31,7 +31,7 @@ export function ProjectPage() {
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
 
   return (
-    <article className="case-study wrap">
+    <article className="case-study wrap" data-project={project.slug}>
       <Link className="back" to="/#work">
         All work
       </Link>
