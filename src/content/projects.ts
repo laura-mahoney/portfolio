@@ -45,6 +45,44 @@ export const projects: Project[] = [
         caption: 'Where it started: the 2024 version, which asked for a latitude and longitude. Shown with sample data and its temperature label corrected.',
       },
     ],
+    userFlow: {
+      intro:
+        'How someone might plan a walk in Brisbane, Australia. These phone-size screens are from the live app in December 2026, with the real forecast and the Wizard’s real answer.',
+      steps: [
+        {
+          title: '1. Find a place',
+          detail: 'Someone types a few letters and picks from the list. Each match shows its state and country, so it’s easy to tell one Brisbane from another.',
+          src: '/images/projects/weather-wizard-flow-1-search.jpg',
+          width: 731,
+          height: 1499,
+          alt: 'The start page, with a sleeping crescent moon. “Brisb” is typed in the search box, and the matches include Brisbane in Queensland, Australia, and Brisbane in California, United States.',
+        },
+        {
+          title: '2. Feel the sky',
+          detail: 'A calm gold sun with a few clouds says it’s a warm, overcast morning before they read a number.',
+          src: '/images/projects/weather-wizard-flow-2-sky.jpg',
+          width: 731,
+          height: 1499,
+          alt: 'Brisbane in the morning: a smiling gold sun with white clouds reads 79 degrees, overcast, feels like 88.',
+        },
+        {
+          title: '3. Look ahead',
+          detail: 'They slide to 1 PM. The stone turns blue and violet, the clouds darken, and the sun starts to worry.',
+          src: '/images/projects/weather-wizard-flow-3-later.jpg',
+          width: 731,
+          height: 1499,
+          alt: 'The slider at 1 PM: the sun looks worried behind dark clouds and reads 87 degrees, thunderstorm, feels like 96. The chance of rain is 59 percent.',
+        },
+        {
+          title: '4. Ask the Wizard',
+          detail: 'They ask about a walk at 1. The Wizard points to the storm in the forecast and suggests this evening instead.',
+          src: '/images/projects/weather-wizard-flow-4-ask.jpg',
+          width: 731,
+          height: 1499,
+          alt: 'The question “Can I go for a walk at 1?” and the Wizard’s answer: hold off, because a thunderstorm is forecast for 1 PM and it feels like 96 degrees. It suggests trying after 7 PM, when skies clear, and checking local alerts.',
+        },
+      ],
+    },
     diagram: {
       kind: 'flow',
       caption: 'One lookup, from a city name to a living sky.',

@@ -59,8 +59,8 @@ test('the footer shows the current year', () => {
   vi.useRealTimers();
 });
 
-test('the Pupdates page shows a user flow and links every foreign key to a real column', () => {
-  const { diagram, userFlow } = projects.find((p) => p.slug === 'pupdates-at-the-barn')!;
+test('the Pupdates diagram links every foreign key to a real column', () => {
+  const { diagram } = projects.find((p) => p.slug === 'pupdates-at-the-barn')!;
   if (diagram.kind !== 'schema') throw new Error('expected a schema');
   const keys = (kind: string) =>
     diagram.tables.flatMap((t) => t.columns.filter(([, key]) => key?.includes(kind)).map(([name]) => `${t.name}.${name}`));
@@ -68,7 +68,11 @@ test('the Pupdates page shows a user flow and links every foreign key to a real 
     expect(keys('FK')).toContain(from.join('.'));
     expect(keys('PK')).toContain(to.join('.'));
   }
-  open('/projects/pupdates-at-the-barn');
+});
+
+test.each(['weather-wizard', 'pupdates-at-the-barn'])('%s shows each step of its user flow', (slug) => {
+  open(`/projects/${slug}`);
   expect(screen.getByRole('heading', { level: 2, name: 'How someone uses it' })).toBeTruthy();
-  for (const step of userFlow!.steps) expect(screen.getByRole('heading', { level: 3, name: step.title })).toBeTruthy();
+  const { steps } = projects.find((p) => p.slug === slug)!.userFlow!;
+  for (const step of steps) expect(screen.getByRole('heading', { level: 3, name: step.title })).toBeTruthy();
 });
