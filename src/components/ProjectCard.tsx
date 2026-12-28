@@ -12,7 +12,7 @@ function CardMedia({ project }: { project: Project }) {
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="card" data-project={project.slug}>
+    <article className="card">
       <div className="card-text">
         <h2>
           <Link to={`/projects/${project.slug}`}>{project.name}</Link>

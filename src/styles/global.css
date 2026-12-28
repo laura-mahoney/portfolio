@@ -8,7 +8,6 @@
   --ink: #f3f3f1;
   --ink-soft: #b1b4b9;
   --accent: #ff9e80;
-  --tint: var(--panel);
 
   --sans: 'Instrument Sans Variable', system-ui, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
@@ -18,10 +17,14 @@
   --measure: 38rem;
 }
 
-/* A quiet color for each project, behind its pictures */
-[data-project='weather-wizard'] { --tint: #543e2e; }
-[data-project='daffodil'] { --tint: #14301f; }
-[data-project='pupdates-at-the-barn'] { --tint: #15273d; }
+/* White project panels: dark text, and a coral deep enough to read on white */
+.card, .screenshot {
+  --ink: #17191c;
+  --ink-soft: #565b63;
+  --accent: #b23f22;
+  background: #fff;
+  color: var(--ink);
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 html { color-scheme: dark; scroll-behavior: smooth; background: var(--bg); -webkit-text-size-adjust: 100%; }
@@ -82,7 +85,7 @@ main:focus { outline: none; }
 
 /* One panel per project, so its picture and text clearly belong together */
 .cards { display: grid; gap: clamp(2.5rem, 5vw, 4rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
-.card { position: relative; display: grid; overflow: hidden; border-radius: 14px; background: var(--tint); }
+.card { position: relative; display: grid; overflow: hidden; border-radius: 14px; }
 .card-text { padding: clamp(1.5rem, 4vw, 3.25rem); }
 .card h2 { margin-bottom: 1rem; }
 .card h2 a { text-decoration: none; }
@@ -100,7 +103,7 @@ main:focus { outline: none; }
 .card-more { padding-bottom: 0.15rem; border-bottom: 1px solid var(--accent); color: var(--accent); font-weight: 500; }
 .card:hover .card-more { border-bottom-width: 2px; padding-bottom: calc(0.15rem - 1px); }
 .card-media { position: relative; padding: 0 clamp(1.5rem, 4vw, 3.25rem); }
-.card-media img { width: 100%; border-radius: 10px 10px 0 0; box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 45%); transition: transform 300ms ease; }
+.card-media img { width: 100%; border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px rgb(0 0 0 / 8%), 0 1rem 2.5rem rgb(0 0 0 / 16%); transition: transform 300ms ease; }
 .card-media.has-crops { padding-bottom: clamp(3.25rem, 8vw, 6rem); }
 .has-crops img { border-radius: 10px; }
 .has-crops img + img { position: absolute; right: clamp(0.5rem, 1.2vw, 1rem); bottom: clamp(1.25rem, 3vw, 2.25rem); width: 29%; border-radius: 12px; }
@@ -130,7 +133,7 @@ dt { font-weight: 500; }
 .flow-step.is-planned { border-top: 2px dashed var(--line-strong); }
 .flow-step.is-planned em { color: var(--ink-soft); }
 .card-media .flow { gap: 1.25rem; padding-bottom: clamp(1.75rem, 4vw, 3.25rem); }
-.card-media .flow-step { position: relative; padding: 0.95rem 1.25rem; border: 0; border-radius: 10px; background: rgb(255 255 255 / 8%); }
+.card-media .flow-step { position: relative; padding: 0.95rem 1.25rem; border: 0; border-radius: 10px; background: #f1f2f4; }
 .card-media .flow-step:not(:last-child)::after { content: ''; position: absolute; left: 1.75rem; top: 100%; width: 2px; height: 1.25rem; background: var(--accent); }
 figcaption { margin-top: 1rem; max-width: 46rem; font-size: 0.9375rem; color: var(--ink-soft); }
 
@@ -160,8 +163,8 @@ figcaption { margin-top: 1rem; max-width: 46rem; font-size: 0.9375rem; color: va
 .case-study .diagram { margin-block: 0.75rem 3.5rem; }
 .screenshot { margin-block: 0 3.5rem; }
 .cs-section + .screenshot { margin-top: 1rem; }
-.screenshot { padding: clamp(0.75rem, 3.5vw, 2.75rem); padding-bottom: 1.25rem; border-radius: 14px; background: var(--tint); }
-.screenshot img { width: 100%; border-radius: 10px; box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 40%); }
+.screenshot { padding: clamp(0.75rem, 3.5vw, 2.75rem); padding-bottom: 1.25rem; border-radius: 14px; }
+.screenshot img { width: 100%; border-radius: 10px; box-shadow: 0 0 0 1px rgb(0 0 0 / 8%), 0 1rem 2.5rem rgb(0 0 0 / 16%); }
 .excerpt pre { margin: 0; overflow-x: auto; padding: 1.35rem 1.5rem; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: 0.9375rem; line-height: 1.65; }
 .cs-next { padding-top: 1.75rem; border-top: 1px solid var(--line); }
 .cs-next a { display: inline-block; padding-block: 0.6rem; font-size: 1.1875rem; color: var(--ink-soft); }
