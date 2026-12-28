@@ -63,7 +63,7 @@ main:focus { outline: none; }
 
 /* Header */
 .site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; padding-block: 1rem; font-size: 1rem; }
-.wordmark { font-weight: 600; text-decoration: none; padding-block: 0.6rem; }
+.wordmark { font-size: clamp(1.625rem, 2.6vw, 2rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; text-decoration: none; padding-block: 0.4rem; }
 .site-header nav { display: flex; gap: clamp(1.1rem, 3vw, 1.9rem); }
 .site-header nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink-soft); text-decoration: none; }
 .site-header nav a:hover { color: var(--ink); }

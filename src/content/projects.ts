@@ -238,19 +238,30 @@ export const projects: Project[] = [
     slug: 'pupdates-at-the-barn',
     name: 'Pupdates at The Barn',
     category: 'Animal shelter operations',
-    summary: 'A shelter app where volunteers log each dog’s shift: notes, activities, training and playmates. It runs on a PostgreSQL database I designed.',
-    status: 'archived',
-    statusLabel: 'Built in 2017, updated in 2024',
-    confirmedStack: ['Python', 'Flask', 'PostgreSQL', 'SQLAlchemy', 'Jinja2', 'jQuery', 'Chart.js', 'D3'],
-    links: { source: 'https://github.com/laura-mahoney/The-Barn' },
+    summary: 'A shift log for shelter dogs. Volunteers record how each dog did, and the next crew sees its notes, skills and friends.',
+    status: 'available',
+    statusLabel: 'Built in 2017, rebuilt in 2026',
+    confirmedStack: ['Python', 'Flask', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'JavaScript', 'D3', 'pytest'],
+    links: {
+      source: 'https://github.com/laura-mahoney/The-Barn/tree/redesign',
+      liveDemo: 'https://the-barn-w17i.onrender.com',
+    },
     screenshots: [
       {
         src: '/images/projects/pupdates-barn.jpg',
         srcSmall: '/images/projects/pupdates-barn-800.jpg',
         width: 1280,
+        height: 799,
+        alt: 'The Pupdates home page in light blue and white: a welcome with the latest shift notes, a form to start a shift, and a row of dog photos.',
+        caption: 'The live demo, with a made-up crew. Volunteers read the latest notes before they start their own shift.',
+      },
+      {
+        src: '/images/projects/pupdates-dog.jpg',
+        srcSmall: '/images/projects/pupdates-dog-800.jpg',
+        width: 1280,
         height: 800,
-        alt: 'The Pupdates home page in light blue and white: a welcome with the latest shift notes, a form to start a shift, and a row of dog photos with their names.',
-        caption: 'The redesigned app in December 2026, showing its demo. Volunteers read the last shift’s notes before they start their own.',
+        alt: 'Lolo’s page: her photo, age and kennel, a timeline of pupdates, and bars showing her average score for each command.',
+        caption: 'Each dog has a page with its history, playmates and training progress.',
       },
       {
         src: '/images/projects/pupdates-friends.jpg',
@@ -263,90 +274,91 @@ export const projects: Project[] = [
     ],
     diagram: {
       kind: 'schema',
-      caption: 'Eight of the twelve tables, drawn from the SQLAlchemy models. Each arrow is a foreign key.',
+      caption: 'Eight of the fourteen tables, drawn from the SQLAlchemy models. Each arrow is a foreign key.',
       tables: [
-        { name: 'dog', purpose: 'Breed, age, intake date and photo', references: [['kennel_id', 'kennel']] },
-        { name: 'shift', purpose: 'Date, length and general notes', references: [] },
-        { name: 'barncrew', purpose: 'Volunteers and staff', references: [['pos_code', 'positions']] },
+        { name: 'shift', purpose: 'One visit to the barn: when, and for how long', references: [] },
         {
-          name: 'dogshift',
-          purpose: 'One dog’s notes for one shift',
+          name: 'shift_crew',
+          purpose: 'Who worked a shift, and who led it',
+          references: [['shift_id', 'shift'], ['crew_id', 'barncrew']],
+        },
+        { name: 'dog', purpose: 'Name, breed, birth date and photo', references: [] },
+        {
+          name: 'kennel_stay',
+          purpose: 'Where a dog lived, from one day to another',
+          references: [['dog_id', 'dog'], ['kennel_id', 'kennel']],
+        },
+        {
+          name: 'dog_pupdate',
+          purpose: 'How one dog did on one shift',
           references: [['shift_id', 'shift'], ['dog_id', 'dog']],
         },
+        { name: 'command', purpose: 'Something a dog can learn, such as sit or stay', references: [] },
         {
-          name: 'barncrewshift',
-          purpose: 'Who worked a shift, and with whom',
-          references: [['shift_id', 'shift'], ['crew_id', 'barncrew'], ['support_id', 'barncrew']],
+          name: 'command_score',
+          purpose: 'One score, from 1 to 5, for one command',
+          references: [['pupdate_id', 'dog_pupdate'], ['command_id', 'command']],
         },
         {
-          name: 'dogplaymates',
-          purpose: 'Up to two playmates per dog',
-          references: [['shift_id', 'shift'], ['dog_id', 'dog'], ['play_mate1', 'dog'], ['play_mate2', 'dog']],
-        },
-        {
-          name: 'dogshiftactivities',
-          purpose: 'Links a dog’s shift to its activities',
-          references: [['dogshift_id', 'dogshift'], ['activity_id', 'activities']],
-        },
-        {
-          name: 'dogshiftcommands',
-          purpose: 'Links a dog’s shift to its training scores',
-          references: [['dogshift_id', 'dogshift'], ['commands_id', 'commands']],
+          name: 'dog_pupdate_playmate',
+          purpose: 'Who the dog played with',
+          references: [['pupdate_id, dog_id', 'dog_pupdate'], ['playmate_id', 'dog']],
         },
       ],
     },
     caseStudy: {
       problem:
-        'Shelter volunteers work in shifts, so whoever arrives next needs to know how each dog is doing: what it practiced, who it played with and anything to watch for. Pupdates keeps those handover notes in one place, organized by shift and by dog.',
+        'Shelter volunteers work in shifts, so whoever arrives next needs to know how each dog is doing: what it practiced, who it played with and anything to watch for. Pupdates keeps those notes in one place, organized by shift and by dog.',
       contribution:
-        'I built the whole application by myself in 2017: the data model, the Flask server, the templates and the charts. In 2024 I came back to it to update its dependencies and parts of the sign-in and database setup.',
+        'I built the original by myself in 2017: the data model, the Flask server, the pages and the charts. In 2026 I came back to it with Claude Code to redesign it, rebuild the data model, and add migrations and tests.',
       architecture:
-        'Flask handles the pages and PostgreSQL stores the records through SQLAlchemy. When a volunteer submits a dog’s report, the page sends it in the background and the server writes the notes, activities, training scores and playmates. A dog’s profile then turns that history into a training chart and a graph of its playmates.',
+        'Flask handles the pages and SQLAlchemy talks to the database. When a volunteer saves a dog’s pupdate, the notes, activities, scores and playmates are written in one transaction, so a failure can’t leave half a report. A dog’s page turns that history into averages and trend lines, and the friendship map is worked out from who played together. The app is built for PostgreSQL. The public demo can’t save anything, so it runs on a small SQLite file instead.',
       decisions: [
         {
-          title: 'Organize everything around the shift',
-          choice: 'Give each dog its own record for each shift, and attach activities and training to that record.',
-          alternative: 'Keep the latest notes on the dog itself.',
-          tradeoff:
-            'History is preserved and easy to query, but one report touches six tables. The route saves in three separate commits, so a failure partway leaves a partial report. It should be a single transaction.',
-        },
-        {
           title: 'A data modeling mistake: scores in one string',
-          choice: 'I joined seven training scores into a string and read them back by position for the chart.',
-          alternative: 'Average the numeric score columns, which were already in the database.',
+          choice: 'In 2017 I joined seven training scores into one string and read them back by position. I replaced that with one row per command, scored from 1 to 5.',
+          alternative: 'Keep one column per command, which the first version also had.',
           tradeoff:
-            'It made the first chart quick to build. But the same scores live in two places, PostgreSQL can’t check or average the string, and adding a command changes what each position means. Today I’d store one row per command with a numeric score, have the database enforce the 1 to 5 range, and average it in SQL.',
+            'Showing a dog’s skills now means joining more rows. In return, the database rejects a score outside 1 to 5, a command that wasn’t practiced can’t lower an average, and a new command is a new row instead of a schema change.',
         },
         {
-          title: 'Limit playmates to two columns',
-          choice: 'Store two optional playmates on each record.',
-          alternative: 'Use one row per pair of dogs.',
-          tradeoff: 'The form and query stay simple, but a third playmate needs a second record.',
+          title: 'Let the database enforce the rules',
+          choice: 'Use keys, checks and unique indexes: one pupdate per dog per shift, one current kennel per dog, one lead per shift, and no dog as its own playmate.',
+          alternative: 'Check these only in the Flask code.',
+          tradeoff:
+            'The schema is harder to read at first, and changing a rule takes a migration. But two people saving at once, or a bug in a form, can’t store something impossible.',
+        },
+        {
+          title: 'Move the 2017 data instead of starting over',
+          choice: 'Write migrations that carry the original database into the new tables.',
+          alternative: 'Reset the database and load new sample data.',
+          tradeoff:
+            'It took more work, including deciding what to do when a dog had two reports for one shift. A test now loads the 2017 data, runs every migration and checks that the notes survive.',
         },
       ],
       excerpt: {
         file: 'model.py',
-        code: `class Dogshift(db.Model):
-    dogshift_id = db.Column(db.Integer, autoincrement=True, primary_key=True, nullable=False)
-    shift_id = db.Column(db.Integer, db.ForeignKey("shift.shift_id"), nullable=False)
-    dog_id = db.Column(db.Integer, db.ForeignKey("dog.dog_id"), nullable=False)
-    notes = db.Column(db.String(3000), nullable=False)`,
-        note: 'The record at the center of the design, shortened. The database guarantees every note belongs to a real dog and a real shift.',
+        code: `class CommandScore(db.Model):
+    """How well a dog did one command. A command that wasn't practiced has no row."""
+
+    __table_args__ = (CheckConstraint("score BETWEEN 1 AND 5", name="score"),)
+
+    pupdate_id = db.Column(db.ForeignKey("dog_pupdate.pupdate_id"), primary_key=True)
+    command_id = db.Column(db.ForeignKey("command.command_id"), primary_key=True, index=True)
+    score = db.Column(db.Integer, nullable=False)`,
+        note: 'The table that replaced the string of scores, shortened. Its two-part key allows one score per command in each pupdate.',
       },
       evidence: [
-        'The schema above comes directly from the current models.',
-        'I reviewed the source again in December 2026 but haven’t restored the app yet, so there are no screenshots here.',
+        'On December 28, 2026, all 73 tests passed on SQLite. They cover the database rules, the migrations and the main pages.',
+        'The tests include two people trying to save the same dog’s pupdate. The second gets a message instead of overwriting the first.',
+        'I opened the live demo’s main pages the same day, and each one loaded.',
       ],
       limitations: [
-        'The original Heroku deployment is offline.',
-        'There are no automated tests.',
-        'The route behind the charts needs a fix to run on Python 3.',
+        'The public demo is read-only. You can try the forms, but nothing is saved.',
+        'The test run above used SQLite, not PostgreSQL.',
+        'Average scores are calculated in Python, which suits a small barn but not years of history.',
       ],
-      nextSteps: [
-        'Get it running again with fictional sample data and a one-command setup.',
-        'Save each report in a single transaction, and test that a failure leaves nothing behind.',
-        'Fix the charts route and add real screenshots.',
-      ],
+      nextSteps: ['Run the tests on PostgreSQL as well.', 'Calculate average scores in SQL.'],
     },
   },
   {
