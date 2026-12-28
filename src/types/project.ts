@@ -44,8 +44,6 @@ export type Project = {
   /** Real product screenshots only. */
   screenshots?: Screenshot[];
   diagram: Diagram;
-  /** Shorter diagram for the project card, when there is no screenshot. */
-  cardSteps?: FlowStep[];
   caseStudy: {
     problem: string;
     contribution: string;

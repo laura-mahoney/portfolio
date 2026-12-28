@@ -136,9 +136,6 @@ dt { font-weight: 500; }
 .flow-step em { color: var(--accent); margin-top: auto; padding-top: 0.5rem; font-style: normal; font-size: 0.875rem; font-weight: 500; }
 .flow-step.is-planned { border-top: 2px dashed var(--line-strong); }
 .flow-step.is-planned em { color: var(--ink-soft); }
-.card-media .flow { gap: 1.25rem; padding-bottom: clamp(1.75rem, 4vw, 3.25rem); }
-.card-media .flow-step { position: relative; padding: 0.95rem 1.25rem; border: 0; border-radius: 10px; background: #f1f2f4; }
-.card-media .flow-step:not(:last-child)::after { content: ''; position: absolute; left: 1.75rem; top: 100%; width: 2px; height: 1.25rem; background: var(--accent); }
 figcaption { margin-top: 1rem; max-width: 46rem; font-size: 0.9375rem; color: var(--ink-soft); }
 
 .schema { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
@@ -193,8 +190,6 @@ figcaption { margin-top: 1rem; max-width: 46rem; font-size: 0.9375rem; color: va
   .hero-facts { grid-template-columns: repeat(3, 1fr); }
   .card { grid-template-columns: 1fr 1.35fr; align-items: center; }
   .card-media { align-self: end; padding: 3.25rem 3.25rem 0 0; }
-  .card-media:has(.flow) { align-self: center; }
-  .card-media .flow { padding-bottom: 3.25rem; }
   .about-row { grid-template-columns: 1fr 1.9fr; }
   .skills { grid-template-columns: repeat(4, 1fr); }
   .cs-header { grid-template-columns: 1fr 18rem; gap: 4rem; }

@@ -1,15 +1,10 @@
 import { Link } from 'react-router';
 import type { Project } from '../types/project';
-import { Flow } from './Diagrams';
 import { ScreenshotImage } from './ProjectMedia';
 
-function CardMedia({ project }: { project: Project }) {
-  const shot = project.screenshots?.[0];
-  if (shot) return <ScreenshotImage shot={shot} sizes="(min-width: 820px) 580px, 90vw" />;
-  return project.cardSteps && <Flow steps={project.cardSteps} />;
-}
-
 export function ProjectCard({ project }: { project: Project }) {
+  const cover = project.screenshots?.[0];
+
   return (
     <article className="card">
       <div className="card-text">
@@ -34,7 +29,7 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
       </div>
       <div className="card-media">
-        <CardMedia project={project} />
+        {cover && <ScreenshotImage shot={cover} sizes="(min-width: 820px) 580px, 90vw" />}
       </div>
     </article>
   );

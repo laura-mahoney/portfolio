@@ -308,6 +308,24 @@ export const projects: Project[] = [
     featured: false,
     confirmedStack: ['Python', 'Flask', 'PostgreSQL', 'SQLAlchemy', 'Jinja2', 'jQuery', 'Chart.js', 'D3'],
     links: { source: 'https://github.com/laura-mahoney/The-Barn' },
+    screenshots: [
+      {
+        src: '/images/projects/pupdates-barn.jpg',
+        srcSmall: '/images/projects/pupdates-barn-800.jpg',
+        width: 1280,
+        height: 800,
+        alt: 'The Pupdates home page in light blue and white: a welcome with the latest shift notes, a form to start a shift, and a row of dog photos with their names.',
+        caption: 'The redesigned app in December 2026, showing its demo. Volunteers read the last shift’s notes before they start their own.',
+      },
+      {
+        src: '/images/projects/pupdates-friends.jpg',
+        srcSmall: '/images/projects/pupdates-friends-800.jpg',
+        width: 1280,
+        height: 800,
+        alt: 'A map titled “Who plays with whom”: round photos of the dogs, joined by lines.',
+        caption: 'The friendship map. Thicker lines mean two dogs have played together on more shifts.',
+      },
+    ],
     diagram: {
       kind: 'schema',
       caption: 'Eight of the twelve tables, drawn from the SQLAlchemy models. Each arrow is a foreign key.',
@@ -342,11 +360,6 @@ export const projects: Project[] = [
         },
       ],
     },
-    cardSteps: [
-      { title: 'Shift', detail: 'Who worked, and when', state: 'built' },
-      { title: 'Dog’s shift', detail: 'Notes, activities and training scores', state: 'built' },
-      { title: 'Dog’s profile', detail: 'Average scores and a playmate graph', state: 'built' },
-    ],
     caseStudy: {
       problem:
         'Shelter volunteers work in shifts, so whoever arrives next needs to know how each dog is doing: what it practiced, who it played with and anything to watch for. Pupdates keeps those handover notes in one place, organized by shift and by dog.',
