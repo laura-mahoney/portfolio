@@ -9,44 +9,41 @@ export function Home() {
     <>
       <section className="hero wrap">
         <h1>{site.statement}</h1>
-        <p className="hero-title">{site.title}</p>
-        <div className="hero-side">
-          <p>{site.intro}</p>
-          <p className="actions">
-            <Link className="button" to="/#work">
-              Explore my work
-            </Link>
-            <a href={site.github}>GitHub</a>
-          </p>
+        <p>{site.intro}</p>
+        <div className="actions">
+          <Link className="button button-primary" to="/#work">
+            See my work
+          </Link>
+          <a className="button" href={site.github}>
+            GitHub
+          </a>
+          <a className="button" href={site.linkedin}>
+            LinkedIn
+          </a>
         </div>
       </section>
 
-      <section id="work" aria-label="Work">
+      <section id="work" className="wrap" aria-label="Work">
         <article className="featured">
-          <div className="wrap">
-            <div className="featured-head">
-              <h2>{featuredProject.name}</h2>
-              <div>
-                <p className="featured-summary">{featuredProject.summary}</p>
-                <p>
-                  {featuredProject.statusLabel}. The foundations are built and tested, and the agent comes next.
-                </p>
-              </div>
+          <div className="featured-head">
+            <h2>{featuredProject.name}</h2>
+            <div>
+              <p className="featured-summary">{featuredProject.summary}</p>
+              <p className="card-meta">
+                {featuredProject.statusLabel}. {featuredProject.confirmedStack.slice(0, 3).join(', ')}
+              </p>
             </div>
-            <DiagramFigure diagram={featuredProject.diagram} />
-            <Link className="button button-light" to={`/projects/${featuredProject.slug}`}>
-              Read the Meridian case study
-            </Link>
           </div>
+          <DiagramFigure diagram={featuredProject.diagram} />
+          <Link className="button" to={`/projects/${featuredProject.slug}`}>
+            Read the Meridian case study
+          </Link>
         </article>
 
-        <div className="wrap selected">
-          <h2>More projects</h2>
-          <div className="cards">
-            {otherProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
+        <div className="cards">
+          {otherProjects.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
         </div>
       </section>
 

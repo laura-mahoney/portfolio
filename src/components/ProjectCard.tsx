@@ -4,22 +4,25 @@ import { Flow } from './Diagrams';
 import { ScreenshotImage } from './ProjectMedia';
 
 export function ProjectCard({ project }: { project: Project }) {
-  const shot = project.screenshots?.[0];
+  const shot = project.screenshots?.find((s) => s.onCard) ?? project.screenshots?.[0];
   return (
-    <article className={`card card-${project.slug}`}>
+    <article className="card">
       <div className="card-media">
         {shot ? (
-          <ScreenshotImage shot={shot} sizes="(min-width: 900px) 380px, 100vw" />
+          <ScreenshotImage shot={shot} sizes="(min-width: 820px) 580px, 90vw" />
         ) : (
           project.cardSteps && <Flow steps={project.cardSteps} />
         )}
       </div>
-      <h3>
-        <Link to={`/projects/${project.slug}`}>{project.name}</Link>
-      </h3>
-      <p>{project.summary}</p>
-      <p className="card-meta">{project.confirmedStack.slice(0, 4).join(', ')}</p>
-      <p className="card-meta">{project.statusLabel}</p>
+      <div className="card-text">
+        <h2>
+          <Link to={`/projects/${project.slug}`}>{project.name}</Link>
+        </h2>
+        <p>{project.summary}</p>
+        <p className="card-meta">
+          {project.confirmedStack.slice(0, 4).join(', ')}. {project.statusLabel}
+        </p>
+      </div>
     </article>
   );
 }

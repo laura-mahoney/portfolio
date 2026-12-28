@@ -78,7 +78,7 @@ export function ProjectPage() {
         </dl>
       </header>
 
-      {cover && <ScreenshotFigure shot={cover} sizes="(min-width: 1200px) 1120px, 100vw" eager />}
+      {cover && <ScreenshotFigure shot={cover} sizes="(min-width: 1160px) 1044px, 90vw" eager />}
 
       <Section title="The problem">
         <p>{study.problem}</p>
@@ -122,7 +122,7 @@ export function ProjectPage() {
       )}
 
       {moreShots.map((shot) => (
-        <ScreenshotFigure key={shot.src} shot={shot} sizes="(min-width: 1200px) 1120px, 100vw" />
+        <ScreenshotFigure key={shot.src} shot={shot} sizes="(min-width: 1160px) 1044px, 90vw" />
       ))}
 
       <Section title="What I’ve verified">

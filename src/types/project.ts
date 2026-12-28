@@ -23,6 +23,8 @@ export type Screenshot = {
   height: number;
   alt: string;
   caption: string;
+  /** Use this one on the project card. Defaults to the first. */
+  onCard?: boolean;
 };
 
 export type Decision = { title: string; choice: string; alternative: string; tradeoff: string };

@@ -214,6 +214,7 @@ export const projects: Project[] = [
         height: 813,
         alt: 'Daffodil’s image page showing a generated picture of a pink flower.',
         caption: 'The separate image page, which generates a picture from a text prompt.',
+        onCard: true,
       },
     ],
     diagram: {
