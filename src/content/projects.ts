@@ -186,16 +186,24 @@ export const projects: Project[] = [
         src: '/images/projects/daffodil-welcome.jpg',
         srcSmall: '/images/projects/daffodil-welcome-800.jpg',
         width: 1280,
-        height: 800,
-        alt: 'Daffodil’s welcome page, in soft greens with a drawing of pink flowers. It asks “What are you growing?” above four starter questions and a text box.',
+        height: 799,
+        alt: 'Daffodil’s welcome page, in soft greens. A ladybug climbs a drawing of pink daffodils. The page asks “What are you growing?” above four starter questions, three tips with garden icons and a text box.',
         caption: 'The redesigned app, live in December 2026. Starter questions and tips help people ask something Daffodil can answer well.',
+      },
+      {
+        src: '/images/projects/daffodil-answer.jpg',
+        srcSmall: '/images/projects/daffodil-answer-800.jpg',
+        width: 1280,
+        height: 800,
+        alt: 'Someone asks which herbs grow well on a windowsill. Daffodil answers with a short introduction and a bulleted list of herbs, including basil, chives and parsley, each with a care tip.',
+        caption: 'A real answer. Short paragraphs, bold terms and lists make it easy to skim with dirt on your hands.',
       },
       {
         src: '/images/projects/daffodil-images.jpg',
         srcSmall: '/images/projects/daffodil-images-800.jpg',
         width: 1280,
-        height: 800,
-        alt: 'Daffodil’s image page, titled “Picture your garden”, with four ideas to start from and a box to describe an image.',
+        height: 799,
+        alt: 'Daffodil’s image page, titled “Picture your garden”, with the same pink daffodils and ladybug, four ideas to start from and a box to describe an image.',
         caption: 'The separate image page, which generates a picture from a text prompt.',
       },
       {
@@ -249,16 +257,19 @@ export const projects: Project[] = [
       excerpt: {
         file: 'main.py',
         code: `async for chunk in stream:
-    text = chunk.choices[0].delta.content if chunk.choices else None
-    if text:
+    if not chunk.choices:
+        continue
+    choice = chunk.choices[0]
+    cut_off = cut_off or choice.finish_reason == "length"
+    if text := choice.delta.content:
         reply += text
         await websocket.send_json({"type": "delta", "text": text})`,
-        note: 'The streaming loop. Each piece goes to the browser untouched, and the finished reply joins the history sent with the next question.',
+        note: 'The streaming loop. Each piece goes to the browser untouched, and the finished reply joins the history sent with the next question. If an answer hits the length limit, the page says so and explains how to get the rest.',
       },
       evidence: [
         'The app is live, and anyone can try it.',
-        'Automated tests cover private conversations, exact spacing, error messages and usage limits, using a stand-in for OpenAI.',
-        'The first two screenshots show the live app in December 2026.',
+        'Automated tests cover private conversations, exact spacing, cut-off answers, error messages and usage limits, using a stand-in for OpenAI. All 17 passed on December 28, 2026.',
+        'The first three screenshots show the current design, from December 2026.',
       ],
       limitations: [
         'Conversations aren’t saved, so reloading the page starts a new one.',
