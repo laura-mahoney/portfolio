@@ -103,6 +103,7 @@ main:focus { outline: none; }
 .about-body > p + p { margin-top: 1.1rem; }
 .experience { margin-top: 2.5rem; }
 .experience-dates { color: var(--ink-soft); margin-block: 0.2rem 1rem; }
+.about-body > dl + p { margin-top: 2rem; }
 .about dl { margin-top: 2.5rem; border-top: 1px solid var(--line); }
 .about dl > div { display: grid; gap: 0.15rem 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
 dt { font-weight: 600; }

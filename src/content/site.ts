@@ -35,4 +35,6 @@ export const about = {
     { area: 'Applied AI', items: 'LLM integration in production, prompt evaluation with LangSmith' },
     { area: 'Going deeper', items: 'Python, agent architecture, evaluation, durable workflows' },
   ],
+  personal:
+    'Outside of work, I love cooking, running, the beach, a good mat workout, and exploring New York with my dog, Percy, who is by my side for most adventures. I also enjoy working on my own personal projects.',
 };

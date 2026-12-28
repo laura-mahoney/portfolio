@@ -75,6 +75,7 @@ export function Home() {
               </div>
             ))}
           </dl>
+          <p>{about.personal}</p>
         </div>
       </section>
     </>
