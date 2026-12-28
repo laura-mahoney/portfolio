@@ -1,7 +1,7 @@
 # Render settings: a free static site, rebuilt when the deployed branch changes.
 services:
   - type: web
-    name: laura-mahoney
+    name: lauramahoney
     runtime: static
     buildCommand: npm ci --include=dev && npm run check
     staticPublishPath: ./dist
