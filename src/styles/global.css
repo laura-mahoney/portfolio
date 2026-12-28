@@ -19,9 +19,9 @@
 }
 
 /* A quiet color for each project, behind its pictures */
-[data-project='weather-wizard'] { --tint: #15273d; }
+[data-project='weather-wizard'] { --tint: #543e2e; }
 [data-project='daffodil'] { --tint: #14301f; }
-[data-project='pupdates-at-the-barn'] { --tint: #35231a; }
+[data-project='pupdates-at-the-barn'] { --tint: #15273d; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { color-scheme: dark; scroll-behavior: smooth; background: var(--bg); -webkit-text-size-adjust: 100%; }
