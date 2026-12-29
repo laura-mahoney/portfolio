@@ -31,7 +31,7 @@ export function Placeholder() {
       <circle cx="465" cy="378" r="12" fill="#a9c1e8" />
 
       <text x="640" y="748" textAnchor="middle" fill="#c3cad6" fontSize="46" fontWeight="500">
-        Placeholder: screenshots to come
+        Actively building. Screenshots coming soon.
       </text>
     </svg>
   );
