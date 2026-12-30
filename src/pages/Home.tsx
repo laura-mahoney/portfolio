@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
+import { Glitter } from '../components/Glitter';
 import { Icon, type IconName } from '../components/Icon';
 import { ProjectCard } from '../components/ProjectCard';
 import { projects } from '../content/projects';
@@ -45,7 +46,10 @@ export function Home() {
   return (
     <>
       <section className="hero wrap">
-        <h1 className={landed ? 'shimmer' : undefined}>{site.statement}</h1>
+        <h1 className={landed ? 'shimmer' : undefined}>
+          {site.statement}
+          {landed && <Glitter />}
+        </h1>
         <p>{site.intro}</p>
         <div className="actions">
           <Link className="button button-primary" to="/#work">
