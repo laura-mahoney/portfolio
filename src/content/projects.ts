@@ -365,9 +365,9 @@ export const projects: Project[] = [
         src: '/images/projects/pupdates-barn.jpg',
         srcSmall: '/images/projects/pupdates-barn-800.jpg',
         width: 1280,
-        height: 799,
-        alt: 'The Pupdates home page in light blue and white: the latest shift, photos of the dogs that still need a pupdate, and notes from the last crew.',
-        caption: 'The live demo, with a made-up crew. Volunteers see which dogs still need a pupdate and what the last crew wrote.',
+        height: 800,
+        alt: 'The Pupdates home page. A red-edged alert at the top says “Keep Spot and Toby apart”. Below it are the latest shift, photos of the dogs that still need a pupdate, and notes from the last crew.',
+        caption: 'The live demo, with a made-up crew. Volunteers see which dogs to keep apart, which still need a pupdate and what the last crew wrote.',
       },
       {
         src: '/images/projects/pupdates-dog.jpg',
@@ -382,16 +382,16 @@ export const projects: Project[] = [
         srcSmall: '/images/projects/pupdates-alert-800.jpg',
         width: 1280,
         height: 800,
-        alt: 'Toby’s page with a red banner under his photo: “Keep apart from Spot. Spot kept pinning Toby and growled when he got back up. We moved Toby inside.”',
-        caption: 'When two dogs don’t get along, both of their pages warn every crew. This alert is sample data.',
+        alt: 'An alert open on Toby’s page: “Keep apart from Spot. Spot kept pinning Toby and growled when he got back up. We moved Toby inside.” It has the date, a link to Spot’s page and a way to clear the alert.',
+        caption: 'Choosing “More” on an alert opens what happened and when. This one is sample data.',
       },
       {
         src: '/images/projects/pupdates-friends.jpg',
         srcSmall: '/images/projects/pupdates-friends-800.jpg',
         width: 1280,
-        height: 800,
+        height: 780,
         alt: 'Round photos of the dogs, with blue lines joining close friends. A dashed red line with a cross runs between Spot and Toby.',
-        caption: 'The friendship map. Blue lines join close friends, and a dashed red line means keep these two apart.',
+        caption: 'The relationship map. Blue lines join close friends, and a dashed red line means keep these two apart.',
       },
     ],
     userFlow: {
@@ -420,7 +420,7 @@ export const projects: Project[] = [
           src: '/images/projects/pupdates-flow-3-left.jpg',
           width: 731,
           height: 1499,
-          alt: 'The home page: 14 of 15 dogs still need a pupdate, with a progress bar and a photo of each dog left.',
+          alt: 'The home page, with an alert to keep Spot and Toby apart. Below it, 14 of 15 dogs still need a pupdate, with a progress bar and photos of the dogs left.',
         },
         {
           title: '4. The next crew catches up',
@@ -435,39 +435,39 @@ export const projects: Project[] = [
     featureFlow: {
       title: 'Keeping two dogs apart',
       intro:
-        'When two dogs don’t get along, every crew after that needs to know. This follows one alert from start to finish, using sample data.',
+        'When two dogs don’t get along, every crew after that needs to know. This follows one conflict from the first report until it’s cleared, using sample data.',
       steps: [
         {
-          title: '1. Report it',
-          detail: 'While writing Toby’s pupdate, a volunteer picks the dog he clashed with and says what happened.',
+          title: '1. Record the conflict',
+          detail: 'In Toby’s pupdate, a crew member picks the dog he didn’t get along with, writes what happened and saves it.',
           src: '/images/projects/pupdates-alert-1-report.jpg',
           width: 731,
           height: 1499,
-          alt: 'The end of Toby’s pupdate form. Under “Any dogs Toby didn’t get along with?”, Spot is selected, and the note says Spot kept pinning Toby and growled when he got back up.',
+          alt: 'The end of Toby’s pupdate form. Under “Didn’t get along with”, Spot is selected, and the note says Spot kept pinning Toby and growled when he got back up.',
         },
         {
-          title: '2. Both dogs get a warning',
-          detail: 'The report was on Toby’s pupdate, but Spot’s page warns about it too. The date links to the shift where it happened.',
+          title: '2. Every crew sees it',
+          detail: 'The alert goes to the top of the barn page and onto both dogs’ pages. “More” opens what happened.',
           src: '/images/projects/pupdates-alert-2-warn.jpg',
           width: 731,
           height: 1499,
-          alt: 'Spot’s page with a red banner that says “Keep apart from Toby”, what happened, and the date.',
+          alt: 'The barn page with a red-edged alert at the top: “Keep Spot and Toby apart”, and a button that says “More”.',
         },
         {
-          title: '3. The map shows it',
-          detail: 'Blue lines join Toby to the dogs he has played with. A dashed red line means keep these two apart.',
+          title: '3. Check the map',
+          detail: 'Choosing Toby shows every dog he has played with in blue, and the one to keep him away from in red.',
           src: '/images/projects/pupdates-alert-3-map.jpg',
           width: 731,
           height: 1499,
-          alt: 'Toby’s friends: blue lines lead to Zelda, Big-Elf and Freckles, and a dashed red line with a cross leads to Spot.',
+          alt: 'The relationship map with Toby chosen. Blue lines lead to Zelda, Freckles and Big-Elf, and a dashed red line with a cross leads to Spot. A box below says “Keep Toby apart from Spot”.',
         },
         {
           title: '4. Clear it when it’s safe',
-          detail: 'Someone has to say why it’s safe now. The alert then moves to the dogs’ history, with who cleared it and when.',
+          detail: 'Someone has to say why it’s safe now. The conflict then moves to “Resolved conflicts” on both dogs’ pages, with who cleared it and when.',
           src: '/images/projects/pupdates-alert-4-clear.jpg',
           width: 731,
           height: 1499,
-          alt: 'Toby’s page with “Clear this alert” open. It asks why it’s safe for Toby and Spot to play together now, and the answer says they walked on leash together twice with no trouble.',
+          alt: 'The alert open on Toby’s page, with “Clear this alert” expanded. It asks why it’s safe for Toby and Spot to play together now, and the answer says they walked on leash together twice with no trouble.',
         },
       ],
     },
@@ -588,7 +588,7 @@ export const projects: Project[] = [
       contribution:
         'I built the original by myself in 2017: the data model, the Flask server, the pages and the charts. In 2026 I came back to it with Claude Code to redesign it, rebuild the data model, and add migrations and tests.',
       architecture:
-        'Flask handles the pages and SQLAlchemy talks to the database. When a volunteer saves a dog’s pupdate, the notes, activities, scores and playmates are written in one transaction, so a failure can’t leave half a report. A dog’s page turns that history into averages and trend lines, and the friendship map is worked out from who played together. The app is built for PostgreSQL. The public demo can’t save anything, so it runs on a small SQLite file instead.',
+        'Flask handles the pages and SQLAlchemy talks to the database. When a volunteer saves a dog’s pupdate, the notes, activities, scores and playmates are written in one transaction, so a failure can’t leave half a report. A dog’s page turns that history into averages and trend lines, and the relationship map is worked out from who played together, plus the conflicts crews have recorded. The app is built for PostgreSQL. The public demo can’t save anything, so it runs on a small SQLite file instead.',
       decisions: [
         {
           title: 'A data modeling mistake: scores in one string',
@@ -607,7 +607,7 @@ export const projects: Project[] = [
         {
           title: 'Record which dogs to keep apart',
           choice:
-            'Store each conflict in its own table. A volunteer reports what happened, and both dogs’ pages warn in red until someone clears the alert and says why.',
+            'Store each conflict in its own table. A volunteer reports what happened, and every crew sees a warning until someone clears the alert and says why.',
           alternative: 'Work it out from which dogs haven’t played together.',
           tradeoff:
             'Someone has to write it down. But two dogs that have never played together may just not have met, so a guess could be wrong. The lower dog ID always goes first, so Spot and Toby can’t be stored again as Toby and Spot, and cleared alerts stay as history.',
@@ -633,9 +633,9 @@ export const projects: Project[] = [
         note: 'The table that replaced the string of scores, shortened. Its two-part key allows one score per command in each pupdate.',
       },
       evidence: [
-        'On December 30, 2026, all 112 tests passed on SQLite. They cover the database rules, the migrations and the main pages.',
+        'On December 30, 2026, all 113 tests passed on SQLite. They cover the database rules, the migrations and the main pages.',
         'The tests include two people trying to save the same dog’s pupdate. The second gets a message instead of overwriting the first.',
-        'I opened the live demo’s main pages on December 28, 2026, and each one loaded.',
+        'The live demo’s main pages all loaded on December 30, 2026.',
       ],
       limitations: [
         'The public demo is read-only. You can try the forms, but nothing is saved.',
