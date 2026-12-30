@@ -21,6 +21,12 @@ function corners({ route, from, to }: SchemaRelation, tables: SchemaTable[]): Po
   const gap = (STEP - WIDTH) / 2;
   const middle = left(child) + WIDTH / 2;
 
+  if (typeof route === 'object') {
+    const { turnX, turnY, endX } = route;
+    const startX = turnX < left(child) ? left(child) : left(child) + WIDTH;
+    return [[startX, childY], [turnX, childY], [turnX, turnY], [endX, turnY], [endX, bottom(parent)]];
+  }
+
   switch (route) {
     case 'left':
       return [[left(child), childY], [left(child) - gap, childY], [left(child) - gap, parentY], [left(parent) + WIDTH, parentY]];

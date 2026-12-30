@@ -378,12 +378,20 @@ export const projects: Project[] = [
         caption: 'Each dog has a page with its history, playmates and training progress.',
       },
       {
+        src: '/images/projects/pupdates-alert.jpg',
+        srcSmall: '/images/projects/pupdates-alert-800.jpg',
+        width: 1280,
+        height: 800,
+        alt: 'Toby’s page with a red banner under his photo: “Keep apart from Spot. Spot kept pinning Toby and growled when he got back up. We moved Toby inside.”',
+        caption: 'When two dogs don’t get along, both of their pages warn every crew. This alert is sample data.',
+      },
+      {
         src: '/images/projects/pupdates-friends.jpg',
         srcSmall: '/images/projects/pupdates-friends-800.jpg',
         width: 1280,
         height: 800,
-        alt: 'A map titled “Who plays with whom”: round photos of the dogs, joined by lines.',
-        caption: 'The friendship map. Thicker lines mean two dogs have played together on more shifts.',
+        alt: 'Round photos of the dogs, with blue lines joining close friends. A dashed red line with a cross runs between Spot and Toby.',
+        caption: 'The friendship map. Blue lines join close friends, and a dashed red line means keep these two apart.',
       },
     ],
     userFlow: {
@@ -427,7 +435,7 @@ export const projects: Project[] = [
     diagram: {
       kind: 'schema',
       caption:
-        'All fourteen tables, drawn from the SQLAlchemy models. PK marks a primary key and FK a foreign key. dog_pupdate sits at the center: each row is one dog on one shift, and a unique constraint on that pair stops a second report.',
+        'All fifteen tables, drawn from the SQLAlchemy models. PK marks a primary key and FK a foreign key. dog_pupdate sits at the center: each row is one dog on one shift, and a unique constraint on that pair stops a second report. dog_alert points at dog twice, once for each dog to keep apart.',
       tables: [
         {
           name: 'positions',
@@ -485,6 +493,20 @@ export const projects: Project[] = [
           columns: [['pupdate_id', 'PK FK'], ['dog_id', 'FK'], ['playmate_id', 'PK FK']],
         },
         {
+          name: 'dog_alert',
+          at: [1, 475],
+          columns: [
+            ['alert_id', 'PK'],
+            ['dog_a_id', 'FK'],
+            ['dog_b_id', 'FK'],
+            ['shift_id', 'FK'],
+            ['what_happened'],
+            ['cleared_on'],
+            ['cleared_by', 'FK'],
+            ['cleared_reason'],
+          ],
+        },
+        {
           name: 'dog_pupdate_activity',
           at: [3, 414],
           columns: [['pupdate_id', 'PK FK'], ['activity_id', 'PK FK']],
@@ -515,6 +537,10 @@ export const projects: Project[] = [
         { from: ['dog_pupdate_activity', 'activity_id'], to: ['activity', 'activity_id'], route: 'down' },
         { from: ['dog_pupdate_playmate', 'pupdate_id'], to: ['dog_pupdate', 'pupdate_id'], route: 'around' },
         { from: ['dog_pupdate_playmate', 'playmate_id'], to: ['dog', 'dog_id'], route: 'up' },
+        { from: ['dog_alert', 'dog_a_id'], to: ['dog', 'dog_id'], route: 'right' },
+        { from: ['dog_alert', 'dog_b_id'], to: ['dog', 'dog_id'], route: 'right' },
+        { from: ['dog_alert', 'shift_id'], to: ['shift', 'shift_id'], route: { turnX: 421, turnY: 213, endX: 691 } },
+        { from: ['dog_alert', 'cleared_by'], to: ['barncrew', 'crew_id'], route: { turnX: 190, turnY: 213, endX: 305 }, optional: true },
       ],
     },
     caseStudy: {
@@ -540,6 +566,14 @@ export const projects: Project[] = [
             'The schema is harder to read at first, and changing a rule takes a migration. But two people saving at once, or a bug in a form, can’t store something impossible.',
         },
         {
+          title: 'Record which dogs to keep apart',
+          choice:
+            'Store each conflict in its own table. A volunteer reports what happened, and both dogs’ pages warn in red until someone clears the alert and says why.',
+          alternative: 'Work it out from which dogs haven’t played together.',
+          tradeoff:
+            'Someone has to write it down. But two dogs that have never played together may just not have met, so a guess could be wrong. The lower dog ID always goes first, so Spot and Toby can’t be stored again as Toby and Spot, and cleared alerts stay as history.',
+        },
+        {
           title: 'Move the 2017 data instead of starting over',
           choice: 'Write migrations that carry the original database into the new tables.',
           alternative: 'Reset the database and load new sample data.',
@@ -560,9 +594,9 @@ export const projects: Project[] = [
         note: 'The table that replaced the string of scores, shortened. Its two-part key allows one score per command in each pupdate.',
       },
       evidence: [
-        'On December 28, 2026, all 99 tests passed on SQLite. They cover the database rules, the migrations and the main pages.',
+        'On December 30, 2026, all 112 tests passed on SQLite. They cover the database rules, the migrations and the main pages.',
         'The tests include two people trying to save the same dog’s pupdate. The second gets a message instead of overwriting the first.',
-        'I opened the live demo’s main pages the same day, and each one loaded.',
+        'I opened the live demo’s main pages on December 28, 2026, and each one loaded.',
       ],
       limitations: [
         'The public demo is read-only. You can try the forms, but nothing is saved.',

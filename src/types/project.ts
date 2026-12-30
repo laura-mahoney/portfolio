@@ -16,8 +16,11 @@ export type SchemaTable = {
 export type SchemaRelation = {
   from: [table: string, column: string];
   to: [table: string, column: string];
-  /** The way the line leaves the `from` table. `around` goes right, then up. */
-  route: 'left' | 'right' | 'up' | 'down' | 'around';
+  /**
+   * The way the line leaves the `from` table. `around` goes right, then up.
+   * With numbers, it goes out to turnX, up to turnY, across to endX, then up into the other table.
+   */
+  route: 'left' | 'right' | 'up' | 'down' | 'around' | { turnX: number; turnY: number; endX: number };
   /** The key is unique, so the other table has at most one matching row. */
   unique?: boolean;
   /** The key can be empty. */
