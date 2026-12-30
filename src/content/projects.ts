@@ -352,7 +352,7 @@ export const projects: Project[] = [
     name: 'Pupdates at The Barn',
     category: 'Animal shelter operations',
     summary:
-      'A shift log for shelter dogs, inspired by volunteering at a dog rescue. Each crew records how the dogs did, so the next one can pick up where they left off.',
+      'A shift log for shelter dogs, inspired by volunteering at a dog rescue. Each crew records how the dogs did and which ones to keep apart, so the next crew can pick up where they left off.',
     status: 'available',
     statusLabel: 'Built in 2017, rebuilt in 2026',
     confirmedStack: ['Python', 'Flask', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'JavaScript', 'D3', 'pytest'],
@@ -429,6 +429,45 @@ export const projects: Project[] = [
           width: 731,
           height: 1499,
           alt: 'Lolo’s page: her photo and details, then a timeline of pupdates. The newest says she had a great day, used the flirt pole, and played with Matzo and Zelda.',
+        },
+      ],
+    },
+    featureFlow: {
+      title: 'Keeping two dogs apart',
+      intro:
+        'When two dogs don’t get along, every crew after that needs to know. This follows one alert from start to finish, using sample data.',
+      steps: [
+        {
+          title: '1. Report it',
+          detail: 'While writing Toby’s pupdate, a volunteer picks the dog he clashed with and says what happened.',
+          src: '/images/projects/pupdates-alert-1-report.jpg',
+          width: 731,
+          height: 1499,
+          alt: 'The end of Toby’s pupdate form. Under “Any dogs Toby didn’t get along with?”, Spot is selected, and the note says Spot kept pinning Toby and growled when he got back up.',
+        },
+        {
+          title: '2. Both dogs get a warning',
+          detail: 'The report was on Toby’s pupdate, but Spot’s page warns about it too. The date links to the shift where it happened.',
+          src: '/images/projects/pupdates-alert-2-warn.jpg',
+          width: 731,
+          height: 1499,
+          alt: 'Spot’s page with a red banner that says “Keep apart from Toby”, what happened, and the date.',
+        },
+        {
+          title: '3. The map shows it',
+          detail: 'Blue lines join Toby to the dogs he has played with. A dashed red line means keep these two apart.',
+          src: '/images/projects/pupdates-alert-3-map.jpg',
+          width: 731,
+          height: 1499,
+          alt: 'Toby’s friends: blue lines lead to Zelda, Big-Elf and Freckles, and a dashed red line with a cross leads to Spot.',
+        },
+        {
+          title: '4. Clear it when it’s safe',
+          detail: 'Someone has to say why it’s safe now. The alert then moves to the dogs’ history, with who cleared it and when.',
+          src: '/images/projects/pupdates-alert-4-clear.jpg',
+          width: 731,
+          height: 1499,
+          alt: 'Toby’s page with “Clear this alert” open. It asks why it’s safe for Toby and Spot to play together now, and the answer says they walked on leash together twice with no trouble.',
         },
       ],
     },
@@ -545,7 +584,7 @@ export const projects: Project[] = [
     },
     caseStudy: {
       problem:
-        'I volunteered at BADRAP, a dog rescue in Oakland, and wanted to build a better way to keep track of the dogs. Volunteers work in shifts, so whoever arrives next needs to know how each dog is doing: what it practiced, who it played with and anything to watch for. Pupdates keeps those notes in one place, organized by shift and by dog.',
+        'I volunteered at BADRAP, a dog rescue in Oakland, and wanted to build a better way to keep track of the dogs. Volunteers work in shifts, so whoever arrives next needs to know how each dog is doing: what it practiced, who it played with and anything to watch for. Pupdates keeps those notes in one place, organized by shift and by dog, and warns every crew about dogs that should be kept apart.',
       contribution:
         'I built the original by myself in 2017: the data model, the Flask server, the pages and the charts. In 2026 I came back to it with Claude Code to redesign it, rebuild the data model, and add migrations and tests.',
       architecture:

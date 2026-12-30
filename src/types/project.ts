@@ -74,6 +74,8 @@ export type Project = {
   screenshots?: Screenshot[];
   /** What someone does in the app from start to finish. The diagram covers how the code works. */
   userFlow?: { intro: string; steps: UserFlowStep[] };
+  /** One feature that deserves its own walkthrough. */
+  featureFlow?: { title: string; intro: string; steps: UserFlowStep[] };
   /** How the look of the app changes, with a picture of each state. */
   looks?: { title: string; rules: { title: string; detail: string }[]; shots: UserFlowStep[]; caption: string };
   diagram: Diagram;

@@ -99,3 +99,13 @@ test.each(['weather-wizard', 'pupdates-at-the-barn'])('%s shows each step of its
   const { steps } = projects.find((p) => p.slug === slug)!.userFlow!;
   for (const step of steps) expect(screen.getByRole('heading', { level: 3, name: step.title })).toBeTruthy();
 });
+
+test('the Pupdates page walks through an alert about two dogs', () => {
+  open('/projects/pupdates-at-the-barn');
+  const { title, steps } = projects.find((p) => p.slug === 'pupdates-at-the-barn')!.featureFlow!;
+  expect(screen.getByRole('heading', { level: 2, name: title })).toBeTruthy();
+  for (const step of steps) {
+    expect(screen.getByRole('heading', { level: 3, name: step.title })).toBeTruthy();
+    expect(screen.getByAltText(step.alt)).toBeTruthy();
+  }
+});

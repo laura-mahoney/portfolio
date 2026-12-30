@@ -105,6 +105,14 @@ export function ProjectPage() {
           <UserFlow steps={project.userFlow.steps} />
         </>
       )}
+      {project.featureFlow && (
+        <>
+          <Section title={project.featureFlow.title}>
+            <p>{project.featureFlow.intro}</p>
+          </Section>
+          <UserFlow steps={project.featureFlow.steps} />
+        </>
+      )}
       <Section title="My part">
         <p>{study.contribution}</p>
       </Section>
