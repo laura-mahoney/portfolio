@@ -93,6 +93,32 @@ export const projects: Project[] = [
         { title: 'Scene', detail: 'Sets the sky, stone and expression to match', state: 'built' },
       ],
     },
+    backendDiagram: {
+      kind: 'system',
+      caption:
+        'What runs where. Weather goes straight to the browser, and anything that needs a secret key or a shared limit goes through the server. Answers come back the same way.',
+      root: {
+        title: 'Browser',
+        detail: 'Shows the weather and takes questions',
+        branches: [
+          { label: 'Place search and forecast', title: 'Open-Meteo', detail: 'Finds places and sends hourly weather. Needs no key' },
+          {
+            label: 'Questions and map lookups',
+            title: 'Node server',
+            detail: 'Checks each request before passing it on',
+            points: [
+              'Accepts only readings in a sensible range',
+              'Allows 10 questions an hour per visitor, 200 a day in total',
+              'Keeps the AI key private',
+            ],
+            branches: [
+              { label: 'Question and forecast', title: 'Claude Haiku 5.5', detail: 'Writes the Wizard’s answer' },
+              { label: 'Rounded coordinates', title: 'OpenStreetMap', detail: 'Names the spot, about one lookup a second' },
+            ],
+          },
+        ],
+      },
+    },
     caseStudy: {
       problem:
         'Most weather apps give you numbers, and few people feel anything about a forecast. My first version was worse: it asked for a latitude and longitude, which nobody knows. For the rebuild, I wanted the weather to feel like a mood ring from the 90s: something that changes color with the sky, so you sense the answer before you read a single number.',

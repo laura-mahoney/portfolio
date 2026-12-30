@@ -70,6 +70,13 @@ test('the Pupdates diagram links every foreign key to a real column', () => {
   }
 });
 
+test('the Weather Wizard backend diagram shows the server between the browser and the model', () => {
+  open('/projects/weather-wizard');
+  const branch = (name: string) => screen.getByText(name, { selector: '.system-box strong' }).closest('li');
+  expect(within(branch('Node server')!).getByText('Claude Haiku 5.5')).toBeTruthy();
+  expect(within(branch('Open-Meteo')!).queryByText('Node server')).toBeNull();
+});
+
 test.each(['weather-wizard', 'pupdates-at-the-barn'])('%s shows each step of its user flow', (slug) => {
   open(`/projects/${slug}`);
   expect(screen.getByRole('heading', { level: 2, name: 'How someone uses it' })).toBeTruthy();

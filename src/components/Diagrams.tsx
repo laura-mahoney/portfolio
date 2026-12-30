@@ -1,5 +1,6 @@
 import type { Diagram, FlowStep } from '../types/project';
 import { Schema } from './Schema';
+import { System } from './System';
 
 export function Flow({ steps }: { steps: FlowStep[] }) {
   const mixed = steps.some((s) => s.state === 'planned');
@@ -19,7 +20,9 @@ export function Flow({ steps }: { steps: FlowStep[] }) {
 export function DiagramFigure({ diagram }: { diagram: Diagram }) {
   return (
     <figure className="diagram">
-      {diagram.kind === 'flow' ? <Flow steps={diagram.steps} /> : <Schema tables={diagram.tables} relations={diagram.relations} />}
+      {diagram.kind === 'flow' && <Flow steps={diagram.steps} />}
+      {diagram.kind === 'schema' && <Schema tables={diagram.tables} relations={diagram.relations} />}
+      {diagram.kind === 'system' && <System {...diagram.root} />}
       <figcaption>{diagram.caption}</figcaption>
     </figure>
   );

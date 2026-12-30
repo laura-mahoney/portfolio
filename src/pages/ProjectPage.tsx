@@ -111,6 +111,7 @@ export function ProjectPage() {
         <p>{study.architecture}</p>
       </Section>
       <DiagramFigure diagram={project.diagram} />
+      {project.backendDiagram && <DiagramFigure diagram={project.backendDiagram} />}
 
       <Section title="Decisions">
         {study.decisions.map((decision) => (

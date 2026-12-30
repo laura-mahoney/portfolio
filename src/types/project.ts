@@ -24,9 +24,19 @@ export type SchemaRelation = {
   optional?: boolean;
 };
 
+/** One part of a system, and the parts it calls. `label` says what is sent to it. */
+export type SystemBranch = {
+  label: string;
+  title: string;
+  detail: string;
+  points?: string[];
+  branches?: SystemBranch[];
+};
+
 export type Diagram =
   | { kind: 'flow'; caption: string; steps: FlowStep[] }
-  | { kind: 'schema'; caption: string; tables: SchemaTable[]; relations: SchemaRelation[] };
+  | { kind: 'schema'; caption: string; tables: SchemaTable[]; relations: SchemaRelation[] }
+  | { kind: 'system'; caption: string; root: Omit<SystemBranch, 'label'> };
 
 export type Screenshot = {
   src: string;
@@ -62,6 +72,8 @@ export type Project = {
   /** What someone does in the app from start to finish. The diagram covers how the code works. */
   userFlow?: { intro: string; steps: UserFlowStep[] };
   diagram: Diagram;
+  /** What runs where, and what passes between the parts. */
+  backendDiagram?: Diagram;
   caseStudy: {
     problem: string;
     contribution: string;

@@ -132,6 +132,35 @@ dt { font-weight: 500; }
 .flow-step em { color: var(--accent); margin-top: auto; padding-top: 0.5rem; font-style: normal; font-size: 0.875rem; font-weight: 500; }
 .flow-step.is-planned { border-top: 2px dashed var(--line-strong); }
 .flow-step.is-planned em { color: var(--ink-soft); }
+.system { --rail: 1.5px solid var(--ink-soft); line-height: 1.45; }
+.system-box { display: flex; flex-direction: column; justify-content: center; gap: 0.2rem; padding: 1rem 1.15rem; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--panel); }
+.system-box strong { font-weight: 600; }
+.system-box span, .system-box li { font-size: 0.9375rem; color: var(--ink-soft); }
+.system-box ul { display: grid; gap: 0.4rem; margin-top: 0.6rem; padding-top: 0.7rem; border-top: 1px solid var(--line); }
+.system-link { position: relative; display: block; font-size: 0.875rem; font-weight: 500; color: var(--accent); }
+.system-link::before { content: ''; position: absolute; border-top: var(--rail); }
+.system-link::after { content: ''; position: absolute; border: 5px solid transparent; border-left: 7px solid var(--ink-soft); border-right: 0; }
+@media (max-width: 1039px) {
+  .system-branches { padding-left: 1rem; }
+  .system-branches > li { position: relative; padding: 1.1rem 0 0 1.75rem; }
+  .system-branches > li::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; border-left: var(--rail); }
+  .system-branches > li:last-child::before { bottom: auto; height: 1.75rem; }
+  .system-link { margin-bottom: 0.5rem; }
+  .system-link::before { left: -1.75rem; top: 0.65rem; width: 1.1rem; }
+  .system-link::after { left: -0.75rem; top: calc(0.65rem - 4px); }
+}
+@media (min-width: 1040px) {
+  .system { display: flex; align-items: stretch; flex: 1; }
+  .system-box { flex: 0 0 13.5rem; }
+  .system .system .system-box:not(:last-child) { flex-basis: 16rem; }
+  .system-branches { display: flex; flex-direction: column; gap: 1.5rem; flex: 1; }
+  .system-branches > li { display: flex; align-items: stretch; flex: 1; }
+  .system-link { flex: 1; align-self: center; padding: 0 0.9rem 0.6rem 0.75rem; text-align: center; transform: translateY(-50%); }
+  .system-link::before { left: 0; right: 6px; bottom: 0; }
+  .system-link::after { right: 0; bottom: -4px; }
+  .system-link + .system { flex: none; }
+  .system-link + .system:has(.system-branches) { flex: 4; }
+}
 figcaption { margin-top: 1rem; max-width: 46rem; font-size: 0.9375rem; color: var(--ink-soft); }
 
 .schema { overflow-x: auto; padding-bottom: 0.5rem; }
