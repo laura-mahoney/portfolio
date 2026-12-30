@@ -71,6 +71,20 @@ main:focus { outline: none; }
 /* Home */
 .hero { padding-block: clamp(3.5rem, 7.5vw, 6rem) clamp(4rem, 7vw, 6rem); }
 .hero h1 { max-width: 14.5em; font-size: clamp(2.5rem, 5.9vw, 4.625rem); line-height: 1.05; letter-spacing: -0.04em; }
+/* One band of mirror light crosses the headline, then the plain text is back. */
+@media (prefers-reduced-motion: no-preference) {
+  .shimmer { animation: shimmer 2.4s cubic-bezier(0.4, 0, 0.4, 1) 0.6s; }
+}
+@keyframes shimmer {
+  from, to {
+    color: transparent;
+    background: linear-gradient(105deg, var(--ink) 40%, #7d8696 46%, #eaf1ff 48.5%, #fff 50%, #eaf1ff 51.5%, #7d8696 54%, var(--ink) 60%) 0 0 / 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
 .hero > p { max-width: 36rem; margin-top: 1.9rem; font-size: 1.25rem; line-height: 1.5; color: var(--ink-soft); }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
 .hero-facts { display: grid; gap: 1.25rem 2.5rem; margin-top: clamp(3rem, 5.5vw, 4.5rem); padding-top: 1.5rem; border-top: 1px solid var(--line); }
@@ -132,6 +146,15 @@ dt { font-weight: 500; }
 .flow-step em { color: var(--accent); margin-top: auto; padding-top: 0.5rem; font-style: normal; font-size: 0.875rem; font-weight: 500; }
 .flow-step.is-planned { border-top: 2px dashed var(--line-strong); }
 .flow-step.is-planned em { color: var(--ink-soft); }
+.looks { margin-block: 0.75rem 3.5rem; }
+.looks ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.25rem; }
+.looks img { width: 100%; height: auto; margin-bottom: 0.9rem; border-radius: 14px; }
+.looks p { margin-top: 0.25rem; font-size: 1rem; line-height: 1.5; color: var(--ink-soft); }
+.looks figcaption { margin-top: 1.75rem; }
+.looks-rules { display: grid; gap: 1.25rem; max-width: 42rem; }
+.looks-rules dt { font-weight: 600; }
+.looks-rules dd { margin-top: 0.2rem; }
+@media (min-width: 820px) { .looks ul { grid-template-columns: repeat(3, 1fr); gap: 2.5rem 1.75rem; } }
 .system { --rail: 1.5px solid var(--ink-soft); line-height: 1.45; }
 .system-box { display: flex; flex-direction: column; justify-content: center; gap: 0.2rem; padding: 1rem 1.15rem; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--panel); }
 .system-box strong { font-weight: 600; }

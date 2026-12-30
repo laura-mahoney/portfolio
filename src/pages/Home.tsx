@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { Icon, type IconName } from '../components/Icon';
 import { ProjectCard } from '../components/ProjectCard';
 import { projects } from '../content/projects';
@@ -39,10 +39,13 @@ function Entries({ entries }: { entries: { title: string; detail: string }[] }) 
 }
 
 export function Home() {
+  // Only the page someone lands on has this key, so moving around the site doesn't replay the shimmer.
+  const landed = useLocation().key === 'default';
+
   return (
     <>
       <section className="hero wrap">
-        <h1>{site.statement}</h1>
+        <h1 className={landed ? 'shimmer' : undefined}>{site.statement}</h1>
         <p>{site.intro}</p>
         <div className="actions">
           <Link className="button button-primary" to="/#work">

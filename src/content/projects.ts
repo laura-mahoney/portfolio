@@ -93,6 +93,35 @@ export const projects: Project[] = [
         { title: 'Scene', detail: 'Sets the sky, stone and expression to match', state: 'built' },
       ],
     },
+    looks: {
+      title: 'How the weather sets the mood',
+      rules: [
+        {
+          title: 'The sky',
+          detail:
+            'Each of the eight kinds of weather has its own sky, by day and by night. Rain and snow gather and clear instead of switching on and off.',
+        },
+        {
+          title: 'The stone',
+          detail:
+            'There are sixteen sets of colors, a day and a night set for each kind of weather. The temperature slides the swirl toward the warm or cool end of its set, and your finger warms the spot it touches.',
+        },
+        {
+          title: 'The face',
+          detail:
+            'The app checks a short list in order, and the first match wins: thunder, then freezing cold, then extreme heat, then rain, drizzle or snow. If none of those fit, it sleeps at night and smiles by day. Lightning startles it, and it thinks while the Wizard works on an answer.',
+        },
+      ],
+      shots: [
+        { title: 'Sunny, 84°', detail: 'Gold and orange. From 80°, the sunglasses come out.', src: '/images/projects/weather-wizard-mood-sunny.jpg', width: 684, height: 692, alt: 'A gold and orange sun in a silver ring, wearing sunglasses in a light blue sky.' },
+        { title: 'Hot, 101°', detail: 'The same colors, leaning warmer. From 95°, it starts to sweat.', src: '/images/projects/weather-wizard-mood-hot.jpg', width: 684, height: 692, alt: 'An orange sun with closed eyes, an open mouth and a drop of sweat.' },
+        { title: 'Rain', detail: 'The stone turns blue, clouds roll in, and it gets grumpy.', src: '/images/projects/weather-wizard-mood-rain.jpg', width: 684, height: 692, alt: 'A blue sun with a frown and lowered eyebrows, behind clouds and falling rain.' },
+        { title: 'Snow, 20°', detail: 'Icy white and pale blue. At 32° or below, it shivers.', src: '/images/projects/weather-wizard-mood-snow.jpg', width: 684, height: 692, alt: 'A white and pale blue sun with blue cheeks and a wavy mouth, surrounded by clouds and snow.' },
+        { title: 'Clear night', detail: 'Blue and violet under the stars, and fast asleep.', src: '/images/projects/weather-wizard-mood-night.jpg', width: 684, height: 692, alt: 'A violet and blue moon with craters, asleep in a dark blue sky full of stars.' },
+        { title: 'Night storm', detail: 'Deep indigo and dark clouds. Thunder makes it nervous.', src: '/images/projects/weather-wizard-mood-storm.jpg', width: 684, height: 692, alt: 'An indigo moon with worried eyebrows and a wavy mouth, behind dark clouds and rain.' },
+      ],
+      caption: 'Pictures from the app’s preview mode, where I pick the weather by hand. The live app follows the real forecast.',
+    },
     backendDiagram: {
       kind: 'system',
       caption:

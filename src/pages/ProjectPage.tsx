@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
 import { DiagramFigure } from '../components/Diagrams';
+import { Looks } from '../components/Looks';
 import { ScreenshotFigure } from '../components/ProjectMedia';
 import { UserFlow } from '../components/UserFlow';
 import { findProject, projects } from '../content/projects';
@@ -112,6 +113,21 @@ export function ProjectPage() {
       </Section>
       <DiagramFigure diagram={project.diagram} />
       {project.backendDiagram && <DiagramFigure diagram={project.backendDiagram} />}
+      {project.looks && (
+        <>
+          <Section title={project.looks.title}>
+            <dl className="looks-rules">
+              {project.looks.rules.map((rule) => (
+                <div key={rule.title}>
+                  <dt>{rule.title}</dt>
+                  <dd>{rule.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </Section>
+          <Looks shots={project.looks.shots} caption={project.looks.caption} />
+        </>
+      )}
 
       <Section title="Decisions">
         {study.decisions.map((decision) => (

@@ -70,6 +70,22 @@ test('the Pupdates diagram links every foreign key to a real column', () => {
   }
 });
 
+test('the headline shimmers on landing, not after moving around the site', () => {
+  open('/');
+  expect(screen.getByRole('heading', { level: 1 }).className).toBe('shimmer');
+  fireEvent.click(screen.getByRole('link', { name: 'Daffodil' }));
+  fireEvent.click(screen.getByRole('link', { name: 'Laura Mahoney' }));
+  expect(screen.getByRole('heading', { level: 1 }).className).toBe('');
+});
+
+test('Weather Wizard shows a picture of each mood', () => {
+  open('/projects/weather-wizard');
+  for (const { title, alt } of projects.find((p) => p.slug === 'weather-wizard')!.looks!.shots) {
+    expect(screen.getByRole('heading', { level: 3, name: title })).toBeTruthy();
+    expect(screen.getByAltText(alt)).toBeTruthy();
+  }
+});
+
 test('the Weather Wizard backend diagram shows the server between the browser and the model', () => {
   open('/projects/weather-wizard');
   const branch = (name: string) => screen.getByText(name, { selector: '.system-box strong' }).closest('li');
