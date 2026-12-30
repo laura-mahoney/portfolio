@@ -166,14 +166,14 @@ export const projects: Project[] = [
     slug: 'daffodil',
     name: 'Daffodil',
     category: 'AI-assisted gardening',
-    summary: 'A gardening chatbot I built for my mom. It streams plant-care answers as they’re written.',
+    summary: 'A gardening chatbot I built for my mom. It streams plant-care answers as they’re written, and it can look at a photo to help work out what’s wrong with a plant.',
     status: 'available',
     statusLabel: 'Built in 2024, updated in 2026',
     confirmedStack: ['Python', 'FastAPI', 'WebSockets', 'Jinja2', 'JavaScript', 'OpenAI API'],
     ai: {
       api: 'OpenAI API',
       models: [
-        { name: 'GPT-6 Luna', use: 'chat' },
+        { name: 'GPT-6 Luna', use: 'chat and photo diagnosis' },
         { name: 'GPT Image 2.6 Flare', use: 'pictures' },
       ],
     },
@@ -186,9 +186,9 @@ export const projects: Project[] = [
         src: '/images/projects/daffodil-welcome.jpg',
         srcSmall: '/images/projects/daffodil-welcome-800.jpg',
         width: 1280,
-        height: 799,
-        alt: 'Daffodil’s welcome page, in soft greens. A ladybug climbs a drawing of pink daffodils. The page asks “What are you growing?” above four starter questions, three tips with garden icons and a text box.',
-        caption: 'The redesigned app, live in December 2026. Starter questions and tips help people ask something Daffodil can answer well.',
+        height: 800,
+        alt: 'Daffodil’s welcome page, in soft greens. A ladybug climbs a drawing of pink daffodils. The page asks “What are you growing?” above a box that says “Is something wrong with your plant? Drag a photo here or choose one, and Daffodil will look for the problem.” Below are starter questions and a text box with a camera button.',
+        caption: 'The live app in December 2026. People can add a photo of a struggling plant, pick a starter question or ask their own.',
       },
       {
         src: '/images/projects/daffodil-answer.jpg',
@@ -219,7 +219,7 @@ export const projects: Project[] = [
       kind: 'flow',
       caption: 'One chat message, from the browser to the model and back.',
       steps: [
-        { title: 'Chat page', detail: 'Sends the question over a WebSocket', state: 'built' },
+        { title: 'Chat page', detail: 'Sends the question, and any photo, over a WebSocket', state: 'built' },
         { title: 'FastAPI', detail: 'Checks the limits and adds the conversation so far', state: 'built' },
         { title: 'OpenAI', detail: 'Answers under a plant-care system prompt', state: 'built' },
         { title: 'Stream', detail: 'Forwards each piece of text as it arrives', state: 'built' },
@@ -229,9 +229,9 @@ export const projects: Project[] = [
       problem:
         'My mom is an avid gardener, and I built Daffodil for her. Plant-care questions tend to come with follow-ups. Daffodil gives them a chat of their own, with a model instructed to stick to plants, herbs and flowers and to give clear steps.',
       contribution:
-        'I built the application: the FastAPI routes, the WebSocket streaming, the prompt, the chat and image pages, and the deployment setup. The language and image models, GPT-6 Luna and GPT Image 2.6 Flare, are OpenAI’s.',
+        'I built the application: the FastAPI routes, the WebSocket streaming, the prompt, the photo diagnosis, the chat and image pages, and the deployment setup. The language and image models, GPT-6 Luna and GPT Image 2.6 Flare, are OpenAI’s.',
       architecture:
-        'FastAPI serves the page from a Jinja2 template. The browser opens a WebSocket, and the server passes the conversation to GPT-6 Luna through the OpenAI API and forwards each piece of the reply as it arrives. A separate page sends a text prompt to GPT Image 2.6 Flare and shows the picture it returns.',
+        'FastAPI serves the page from a Jinja2 template. The browser opens a WebSocket, and the server passes the conversation to GPT-6 Luna through the OpenAI API and forwards each piece of the reply as it arrives. A plant photo takes the same path: it’s sent just before the question, and the prompt asks the model for the most likely cause, how sure it is and what to do next. A separate page sends a text prompt to GPT Image 2.6 Flare and shows the picture it returns.',
       decisions: [
         {
           title: 'Stream replies over a WebSocket',
@@ -246,6 +246,14 @@ export const projects: Project[] = [
           alternative: 'Save conversations in a database, tied to a session or an account.',
           tradeoff:
             'My first version kept one list on the server, so every visitor shared it. Now nobody sees anyone else’s chat and the app doesn’t save it, but if the connection drops, Daffodil forgets the conversation. The page says so when that happens.',
+        },
+        {
+          title: 'Keep plant photos small and private',
+          choice:
+            'Shrink each photo in the browser before sending it, never save it to disk, and keep only the latest one in the conversation.',
+          alternative: 'Send the original photo and keep every one in the conversation.',
+          tradeoff:
+            'Smaller photos cost less, and redrawing them removes hidden details such as where they were taken. But fine detail can be lost, and Daffodil can’t look back at an earlier photo once a new one arrives.',
         },
         {
           title: 'Render pages on the server',
@@ -268,13 +276,14 @@ export const projects: Project[] = [
       },
       evidence: [
         'The app is live, and anyone can try it.',
-        'Automated tests cover private conversations, exact spacing, cut-off answers, error messages and usage limits, using a stand-in for OpenAI. All 17 passed on December 28, 2026.',
+        'Automated tests cover private conversations, exact spacing, cut-off answers, error messages, photos and usage limits, using a stand-in for OpenAI. All 24 passed on December 29, 2026.',
         'The first three screenshots show the current design, from December 2026.',
       ],
       limitations: [
         'Conversations aren’t saved, so reloading the page starts a new one.',
         'All visitors share a daily limit, so a busy day could use it up for everyone.',
         'Usage counts live in memory, so a restart resets them.',
+        'A diagnosis from a photo can be wrong. The prompt tells Daffodil to say how sure it is, and never to say from a photo that a plant is safe to eat.',
         'The tests don’t check the quality of the plant advice.',
       ],
       nextSteps: [
