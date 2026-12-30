@@ -3,6 +3,7 @@ import type { IconName } from '../components/Icon';
 /** Site-wide copy and contact links. */
 export const site = {
   name: 'Laura Mahoney',
+  role: 'Senior Software Engineer',
   url: 'https://lauramahoney.onrender.com',
   /** Shown when someone shares a link to the site. 1200 by 630. */
   shareImage: {
