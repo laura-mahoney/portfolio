@@ -471,6 +471,45 @@ export const projects: Project[] = [
         },
       ],
     },
+    otherFeatures: {
+      title: 'Also in the app',
+      items: [
+        {
+          title: 'Add a dog',
+          detail: 'When a dog arrives, a volunteer adds its photo, breed, age and kennel, and it gets its own page.',
+        },
+        {
+          title: 'Move or adopt',
+          detail: 'A dog’s page records when it moves to another kennel, gets adopted or comes back.',
+        },
+        {
+          title: 'Leave a note for the next crew',
+          detail: 'Before finishing a shift, the crew can write how the barn is doing as a whole, such as supplies and chores.',
+        },
+        {
+          title: 'Look back at past shifts',
+          detail: 'Every shift keeps its crew, its note and the pupdates they wrote.',
+        },
+      ],
+      screenshots: [
+        {
+          src: '/images/projects/pupdates-add-dog.jpg',
+          srcSmall: '/images/projects/pupdates-add-dog-800.jpg',
+          width: 1280,
+          height: 800,
+          alt: 'The “Add a dog” form, which asks for a name, breed, intake date, age, gender, whether the dog is altered, a kennel and a photo.',
+          caption: 'The form for a new dog.',
+        },
+        {
+          src: '/images/projects/pupdates-past-shift.jpg',
+          srcSmall: '/images/projects/pupdates-past-shift-800.jpg',
+          width: 1280,
+          height: 800,
+          alt: 'A past shift from December 28, 2026: who worked it, their note about running out of peanut butter, an alert to keep Spot and Toby apart, and the first of the dog pupdates.',
+          caption: 'A past shift from the live demo’s sample data.',
+        },
+      ],
+    },
     diagram: {
       kind: 'schema',
       caption:

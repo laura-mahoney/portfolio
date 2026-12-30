@@ -100,6 +100,14 @@ test.each(['weather-wizard', 'pupdates-at-the-barn'])('%s shows each step of its
   for (const step of steps) expect(screen.getByRole('heading', { level: 3, name: step.title })).toBeTruthy();
 });
 
+test('the Pupdates page lists its other features with their screenshots', () => {
+  open('/projects/pupdates-at-the-barn');
+  const { title, items, screenshots } = projects.find((p) => p.slug === 'pupdates-at-the-barn')!.otherFeatures!;
+  expect(screen.getByRole('heading', { level: 2, name: title })).toBeTruthy();
+  for (const item of items) expect(screen.getByText(item.title)).toBeTruthy();
+  for (const shot of screenshots) expect(screen.getByAltText(shot.alt)).toBeTruthy();
+});
+
 test('the Pupdates page walks through an alert about two dogs', () => {
   open('/projects/pupdates-at-the-barn');
   const { title, steps } = projects.find((p) => p.slug === 'pupdates-at-the-barn')!.featureFlow!;

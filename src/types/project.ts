@@ -76,6 +76,8 @@ export type Project = {
   userFlow?: { intro: string; steps: UserFlowStep[] };
   /** One feature that deserves its own walkthrough. */
   featureFlow?: { title: string; intro: string; steps: UserFlowStep[] };
+  /** Smaller features that the walkthroughs don't cover. */
+  otherFeatures?: { title: string; items: { title: string; detail: string }[]; screenshots: Screenshot[] };
   /** How the look of the app changes, with a picture of each state. */
   looks?: { title: string; rules: { title: string; detail: string }[]; shots: UserFlowStep[]; caption: string };
   diagram: Diagram;

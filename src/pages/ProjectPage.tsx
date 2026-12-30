@@ -113,6 +113,23 @@ export function ProjectPage() {
           <UserFlow steps={project.featureFlow.steps} />
         </>
       )}
+      {project.otherFeatures && (
+        <>
+          <Section title={project.otherFeatures.title}>
+            <dl className="looks-rules">
+              {project.otherFeatures.items.map((item) => (
+                <div key={item.title}>
+                  <dt>{item.title}</dt>
+                  <dd>{item.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </Section>
+          {project.otherFeatures.screenshots.map((shot) => (
+            <ScreenshotFigure key={shot.src} shot={shot} sizes="(min-width: 1160px) 1044px, 90vw" />
+          ))}
+        </>
+      )}
       <Section title="My part">
         <p>{study.contribution}</p>
       </Section>
