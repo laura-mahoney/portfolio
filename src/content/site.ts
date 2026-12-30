@@ -4,7 +4,7 @@ import type { IconName } from '../components/Icon';
 export const site = {
   name: 'Laura Mahoney',
   role: 'Senior Software Engineer',
-  url: 'https://lauramahoney.onrender.com',
+  url: 'https://lauramahoney.dev',
   /** Shown when someone shares a link to the site. 1200 by 630. */
   shareImage: {
     src: '/images/share.jpg',
