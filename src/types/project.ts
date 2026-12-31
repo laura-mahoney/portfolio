@@ -63,6 +63,8 @@ export type Project = {
   category: string;
   /** One or two sentences, used on cards and at the top of the case study. */
   summary: string;
+  /** The backend and AI work a screenshot can't show. Cards only. */
+  underTheHood: string;
   status: ProjectStatus;
   statusLabel: string;
   confirmedStack: string[];

@@ -11,6 +11,8 @@ export const projects: Project[] = [
     category: 'Interactive weather app',
     summary:
       'A mood ring for the weather. A living sun and moon change color, mood and expression with the forecast, anywhere in the world.',
+    underTheHood:
+      'A Node.js server checks each question and its forecast, limits use, then asks Claude for the answer.',
     status: 'available',
     statusLabel: 'Built in 2024, rebuilt in 2026',
     confirmedStack: ['React 18', 'JavaScript', 'Node.js', 'WebGL', 'Canvas', 'CSS animation', 'Anthropic API', 'Open-Meteo API'],
@@ -222,6 +224,8 @@ export const projects: Project[] = [
     name: 'Daffodil',
     category: 'AI-assisted gardening',
     summary: 'A gardening chatbot I built for my mom. It streams plant-care answers as they’re written, and it can look at a photo to help work out what’s wrong with a plant.',
+    underTheHood:
+      'Answers stream over WebSockets, and each visitor’s chat stays private. 24 automated tests.',
     status: 'available',
     statusLabel: 'Built in 2024, updated in 2026',
     confirmedStack: ['Python', 'FastAPI', 'WebSockets', 'Jinja2', 'JavaScript', 'OpenAI API'],
@@ -353,6 +357,8 @@ export const projects: Project[] = [
     category: 'Animal shelter operations',
     summary:
       'A shift log for shelter dogs, inspired by volunteering at a dog rescue. Each crew records how the dogs did and which ones to keep apart, so the next crew can pick up where they left off.',
+    underTheHood:
+      'A 15-table PostgreSQL database behind a Flask app, with 113 automated tests.',
     status: 'available',
     statusLabel: 'Built in 2017, rebuilt in 2026',
     confirmedStack: ['Python', 'Flask', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'JavaScript', 'D3', 'pytest'],
@@ -690,6 +696,8 @@ export const projects: Project[] = [
     category: 'Agentic financial research',
     summary:
       'A financial research assistant designed so that every figure in a report traces back to a public filing, and nothing is final until a person approves it.',
+    underTheHood:
+      'Built so far: strict data checks and a command-line tool. The AI agent comes next.',
     status: 'in-development',
     statusLabel: 'In development',
     confirmedStack: ['Python 3.13', 'Pydantic', 'pytest', 'mypy (strict)', 'Ruff', 'uv'],

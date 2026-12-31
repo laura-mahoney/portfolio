@@ -31,6 +31,12 @@ test.each(projects.map((p) => [p.slug, p] as const))('%s has a complete case stu
     expect(screen.getByRole('heading', { level: 2, name })).toBeTruthy();
 });
 
+test('every project card says what is under the hood', () => {
+  open('/');
+  expect(screen.getAllByText('Under the hood')).toHaveLength(projects.length);
+  for (const project of projects) expect(screen.getByText(project.underTheHood)).toBeTruthy();
+});
+
 test('Meridian separates built from planned and exposes no source link', () => {
   open('/projects/meridian');
   expect(screen.getByText('Planned, not built yet')).toBeTruthy();

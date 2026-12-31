@@ -110,12 +110,12 @@ const education: Entry[] = [
 ];
 
 const skills: Skill[] = [
-  { icon: 'window', area: 'Product engineering', items: 'React, TypeScript, Ruby on Rails, GraphQL' },
-  { icon: 'sparkle', area: 'Applied AI', items: 'LLM integration in production, prompt evaluation with LangSmith, Anthropic and OpenAI APIs' },
+  { icon: 'window', area: 'Product engineering', items: 'React, TypeScript, JavaScript, Angular' },
+  { icon: 'sparkle', area: 'Applied AI', items: 'LLM integration in production, retrieval-augmented generation (RAG), prompt evaluation with LangSmith, Anthropic and OpenAI APIs' },
   {
     icon: 'database',
     area: 'Backend and data',
-    items: 'Python, Flask, FastAPI, PostgreSQL and SQLAlchemy, in my own projects',
+    items: 'At work: Ruby on Rails, GraphQL, PostgreSQL, Python and AWS. In my own projects: Flask, FastAPI, SQLAlchemy and Node.js',
   },
   { icon: 'compass', area: 'Going deeper', items: 'Agent architecture, evaluation, durable workflows' },
 ];
