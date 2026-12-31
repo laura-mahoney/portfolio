@@ -15,7 +15,7 @@ export const site = {
     'Laura Mahoney is a senior software engineer building full-stack products and applied AI systems.',
   statement: 'I build thoughtful, reliable software, from full-stack products to applied AI systems.',
   intro:
-    'I’m a senior software engineer and Berkeley graduate with experience across fintech, proptech and public-interest technology. At Change.org I was the technical lead for AI-assisted editing of petition drafts, from product requirements to production. I also compared prompts in LangSmith and ran A/B tests.',
+    'I’m a senior software engineer and UC Berkeley graduate with experience across fintech, proptech and public-interest technology. At Change.org I was the technical lead for AI-assisted editing of petition drafts, from product requirements to production. I also compared prompts in LangSmith and ran A/B tests.',
   facts: [
     { label: 'Most recently', value: 'Senior Software Engineer at Change.org' },
     { label: 'Before that', value: 'HomeLight and LendStreet' },
