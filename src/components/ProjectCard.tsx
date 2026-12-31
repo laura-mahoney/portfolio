@@ -21,7 +21,7 @@ export function ProjectCard({ project }: { project: Project }) {
             {project.underTheHood}
           </p>
           <ul className="tags" aria-label="Built with">
-            {project.confirmedStack.slice(0, 4).map((tool) => (
+            {(project.cardStack ?? project.confirmedStack.slice(0, 4)).map((tool) => (
               <li key={tool}>{tool}</li>
             ))}
             {project.ai &&

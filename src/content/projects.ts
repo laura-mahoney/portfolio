@@ -16,6 +16,7 @@ export const projects: Project[] = [
     status: 'available',
     statusLabel: 'Built in 2024, rebuilt in 2026',
     confirmedStack: ['React 18', 'JavaScript', 'Node.js', 'WebGL', 'Canvas', 'CSS animation', 'Anthropic API', 'Open-Meteo API'],
+    cardStack: ['React 18', 'JavaScript', 'Node.js', 'WebGL', 'Open-Meteo API'],
     ai: { api: 'Anthropic API', models: [{ name: 'Claude Haiku 5.5', use: 'the Wizard’s advice' }] },
     links: {
       source: 'https://github.com/laura-mahoney/weather-app',

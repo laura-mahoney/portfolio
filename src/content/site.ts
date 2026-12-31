@@ -114,6 +114,10 @@ const experience: Job[] = [
         detail: 'Rewrote a legacy system using Angular and Ruby on Rails.',
       },
       { title: 'Loan funding', detail: 'Automated the process and improved security.' },
+      {
+        title: 'Third-party API integrations',
+        detail: 'Integrated third-party APIs and optimized legacy systems to improve user experience, performance and reliability.',
+      },
     ],
   },
 ];
@@ -131,7 +135,7 @@ const skills: Skill[] = [
   {
     icon: 'database',
     area: 'Backend and data',
-    items: 'Ruby on Rails, Python, GraphQL, PostgreSQL, AWS, Flask, FastAPI, SQLAlchemy, Node.js',
+    items: 'Ruby on Rails, Python, GraphQL, PostgreSQL, AWS, Flask, FastAPI, SQLAlchemy, Node.js, third-party API integrations',
   },
   { icon: 'compass', area: 'Going deeper', items: 'Agent architecture, evaluation, durable workflows' },
 ];

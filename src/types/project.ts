@@ -68,6 +68,8 @@ export type Project = {
   status: ProjectStatus;
   statusLabel: string;
   confirmedStack: string[];
+  /** Tools to show on the card. Without this, it shows the first four of `confirmedStack`. */
+  cardStack?: string[];
   /** AI models the code calls today, by their public names. */
   ai?: { api: string; models: { name: string; use: string }[] };
   plannedStack?: string[];
