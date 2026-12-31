@@ -48,7 +48,7 @@ const experience: Job[] = [
       },
       {
         title: 'Start a Recommended Petition',
-        detail: 'Led a feature where people describe an issue and choose from three AI-generated options.',
+        detail: 'Led a feature that recommended AI-drafted petitions to people after they signed one, based on the petition they signed.',
       },
       {
         title: 'Prototyping and user research',
