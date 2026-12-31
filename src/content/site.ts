@@ -51,13 +51,29 @@ const experience: Job[] = [
         detail: 'Led a feature where people describe an issue and choose from three AI-generated options.',
       },
       {
+        title: 'Prototyping and user research',
+        detail: 'Collaborated with design on dscout studies, and built the prototypes people tested.',
+      },
+      {
+        title: 'Retrieval-augmented generation (RAG)',
+        detail: 'Integrated RAG into AI-assisted petition editing, so generated content could include relevant external information.',
+      },
+      {
         title: 'Prompts and integrations',
         detail: 'Developed and evaluated prompts in LangSmith, and built the GraphQL integrations with the LLM service.',
+      },
+      {
+        title: 'AI image generation',
+        detail: 'Implemented the GraphQL resolver and mutation for the workflow, and configured its A/B experiment.',
       },
       {
         title: 'A/B tests on petition creation',
         detail:
           'In one, the winning version raised the share of petition starters who included a specific personal story from 21% to 30%.',
+      },
+      {
+        title: 'Production reliability',
+        detail: 'Diagnosed recurring production pod failures, restored capacity and coordinated the infrastructure fixes.',
       },
     ],
   },
@@ -110,12 +126,12 @@ const education: Entry[] = [
 ];
 
 const skills: Skill[] = [
-  { icon: 'window', area: 'Product engineering', items: 'React, TypeScript, JavaScript, Angular' },
+  { icon: 'window', area: 'Product engineering', items: 'React, TypeScript, JavaScript, Angular, prototyping' },
   { icon: 'sparkle', area: 'Applied AI', items: 'LLM integration in production, retrieval-augmented generation (RAG), prompt evaluation with LangSmith, Anthropic and OpenAI APIs' },
   {
     icon: 'database',
     area: 'Backend and data',
-    items: 'At work: Ruby on Rails, GraphQL, PostgreSQL, Python and AWS. In my own projects: Flask, FastAPI, SQLAlchemy and Node.js',
+    items: 'Ruby on Rails, Python, GraphQL, PostgreSQL, AWS, Flask, FastAPI, SQLAlchemy, Node.js',
   },
   { icon: 'compass', area: 'Going deeper', items: 'Agent architecture, evaluation, durable workflows' },
 ];
