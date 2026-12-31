@@ -108,7 +108,7 @@ export function Home() {
         <AboutRow icon="cap" title="Education">
           <Entries entries={about.education} />
         </AboutRow>
-        <AboutRow icon="paw" title="Outside of work">
+        <AboutRow icon="wave" title="Outside of work">
           <p>{about.personal}</p>
         </AboutRow>
       </section>

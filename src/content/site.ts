@@ -144,5 +144,5 @@ export const about = {
   experience,
   education,
   personal:
-    'I love cooking, running, the beach, a good mat workout, and exploring New York with my dog, Percy, who is by my side for most adventures. I also enjoy working on my own personal projects.',
+    'I’m a California native who loves road trips and the beach. I also enjoy cooking, running, a good mat workout, and exploring New York with my dog, Percy, who is by my side for most adventures. I’m always learning something new and working on a project of my own.',
 };
