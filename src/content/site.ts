@@ -69,7 +69,7 @@ const experience: Job[] = [
       {
         title: 'A/B tests on petition creation',
         detail:
-          'In one, the winning version raised the share of petition starters who included a specific personal story from 21% to 30%.',
+          'In one A/B test, the winning version raised the share of petition starters who included a specific personal story from 21% to 30%.',
       },
       {
         title: 'Production reliability',
