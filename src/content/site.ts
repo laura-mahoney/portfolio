@@ -141,7 +141,7 @@ const skills: Skill[] = [
 ];
 
 export const about = {
-  lead: 'I’ve spent about nine years building software that makes things easier for the people who use it. Most recently I was the technical lead for an AI-assisted petition editor at Change.org, which helps people write more impactful petitions.',
+  lead: 'I’ve spent about nine years building products and features to make life easier for users. Most recently I was the technical lead for an AI-assisted petition editor at Change.org, which helps people write more impactful petitions.',
   approach:
     'I care about the product as much as the code: what a user is trying to do, what happens when a step fails, and whether the result can be trusted.',
   skills,
